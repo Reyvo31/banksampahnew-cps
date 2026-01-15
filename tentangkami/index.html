@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tentang Kami - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --muted:#14532d;
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--g-950);
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .container{max-width:1100px;margin:0 auto;padding:18px 14px 34px}
+
+    /* Navbar */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{
+      width:42px;height:42px;object-fit:contain;border-radius:14px;background:#fff;
+      border:1px solid var(--line);padding:6px;
+    }
+    .brand b{font-size:12px;letter-spacing:.6px}
+
+    .navmid{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      padding:6px;
+      border-radius:var(--pill);
+    }
+    .navmid a{
+      padding:10px 14px;border-radius:var(--pill);
+      font-size:12px;font-weight:900;color:var(--g-950);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .navmid a:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .navmid a.active{background:var(--soft3);border:1px solid var(--line)}
+
+    .navright a{
+      padding:10px 14px;border-radius:var(--pill);
+      background:var(--g-600);
+      color:#fff;font-size:12px;font-weight:950;
+      border:1px solid transparent;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+
+    /* Title strip */
+    .heroStrip{
+      margin-top:14px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft2),#ffffff);
+      padding:34px 18px;
+      text-align:center;
+    }
+    .heroStrip h1{
+      margin:0;
+      font-size:44px;
+      font-weight:950;
+      color:var(--g-950);
+      letter-spacing:.3px;
+    }
+
+    /* Section card */
+    .section{
+      margin-top:18px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+      padding:18px;
+    }
+
+    /* Top about layout (sesuai gambar: 3 kotak kiri, teks kanan) */
+    .aboutRow{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+    }
+    .leftCol{
+      width:270px;
+      max-width:100%;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .ph{
+      height:150px;
+      border-radius:var(--r22);
+      border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(22,163,74,.25), rgba(187,247,208,.95));
+      overflow:hidden;
+    }
+    .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .rightCol{
+      flex:1;
+      min-width:280px;
+      max-width:650px;
+      text-align:center;
+      padding:8px 10px;
+    }
+    .rightCol h2{
+      margin:0;
+      font-size:34px;
+      font-weight:950;
+      color:var(--g-950);
+      line-height:1.12;
+    }
+    .rightCol p{
+      margin:14px auto 0;
+      font-size:13px;
+      line-height:1.75;
+      color:var(--muted);
+      max-width:560px;
+    }
+    .units{
+      margin-top:14px;
+      color:var(--g-950);
+      font-size:13px;
+      font-weight:900;
+    }
+    .unitBtns{
+      margin-top:10px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .unitBtns button{
+      border:none;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-weight:950;
+      font-size:13px;
+      color:var(--g-950);
+      min-width:240px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .unitBtns button:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow);
+    }
+
+    /* Map section */
+    .mapTitle{
+      text-align:center;
+      font-size:26px;
+      font-weight:950;
+      color:var(--g-950);
+      margin:0;
+    }
+    .mapFrameWrap{
+      margin-top:14px;
+      border-radius:var(--r22);
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:var(--soft2);
+      position:relative;
+    }
+    .mapFrame{
+      width:100%;
+      height:420px;
+      border:0;
+      display:block;
+      filter:saturate(1.02);
+    }
+
+    /* marker label overlay (biar mirip desain kamu) */
+    .markerTag{
+      position:absolute;
+      background:#fff;
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius:12px;
+      font-size:12px;
+      font-weight:950;
+      color:var(--g-950);
+      box-shadow:0 10px 18px rgba(2,44,31,.10);
+      user-select:none;
+    }
+    .m1{left:18%; top:42%;}
+    .m2{left:55%; top:20%;}
+
+    .note{
+      margin-top:10px;
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    footer{
+      margin-top:20px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+      padding:18px 10px;
+      border-radius:var(--r22);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .heroStrip h1{font-size:36px}
+      .rightCol h2{font-size:28px}
+      .mapFrame{height:360px}
+      .m1{left:10%; top:46%;}
+      .m2{left:55%; top:22%;}
+    }
+    @media (max-width: 520px){
+      .navmid{display:none}
+      .heroStrip{padding:26px 14px}
+      .heroStrip h1{font-size:32px}
+      .mapFrame{height:320px}
+      .unitBtns button{min-width:100%}
+      .m1,.m2{display:none} /* di HP biar gak nutup map */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <div class="nav">
+      <div class="brand">
+        <img src="../asset/img/Logo Bank Sampah.png" alt="Logo">
+        <b>SIMBASA-CPS</b>
+      </div>
+
+      <div class="navmid">
+        <a href="../index.html#beranda">Beranda</a>
+        <a href="../layanan/index.html">Layanan</a>
+        <a href="../edukasi/index.html">Edukasi</a>
+        <a href="../informasi/index.html">Informasi</a>
+        <a class="active" href="index.html">Tentang Kami</a>
+      </div>
+
+      <div class="navright">
+        <a id="authBtn" href="../auth/index.html?mode=login">Masuk/Daftar</a>
+      </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="heroStrip">
+      <h1>Tentang Kami</h1>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+      <div class="aboutRow">
+
+        <!-- KIRI: 3 kotak gambar -->
+        <div class="leftCol">
+          <!-- tinggal ganti src sesuai gambar kamu -->
+          <div class="ph"><img src="../asset/img/Video 2.jpg "alt=" "onerror="this.style.display='none'"></div>
+          <div class="ph"><img src="../asset/img/Setor Sampah.jpg" alt="" onerror="this.style.display='none'"></div>
+          <div class="ph"><img src="../asset/img/Bank Sampah 3.jpg" alt="" onerror="this.style.display='none'"></div>
+        </div>
+
+        <!-- KANAN: teks -->
+        <div class="rightCol">
+          <h2>Mengenal Bank Sampah<br/>Perumahan CPS</h2>
+          <p>
+            Bank Sampah di Perumahan Citra Prima Serpong merupakan inisiatif pengelolaan sampah berbasis masyarakat
+            yang telah berdiri sejak tahun 2013 dengan beberapa unit di dalamnya dengan tujuan untuk meningkatkan
+            kesadaran lingkungan serta memberikan nilai ekonomi bagi masyarakat melalui pengelolaan sampah yang
+            terkelola dan berkelanjutan.
+          </p>
+
+          <div class="units">Unit ini terdiri dari:</div>
+          <div class="unitBtns">
+            <button type="button" id="btnRosella">Bank Sampah Rosella</button>
+            <button type="button" id="btnPrimaAsri">Bank Sampah Prima Asri</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAP -->
+<div class="section" style="margin-top:18px;">
+  <h3 class="mapTitle">Lokasi Bank Sampah</h3>
+
+  <div class="mapFrameWrap">
+    <iframe
+  class="mapFrame"
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15861.65046668981!2d106.63977192030394!3d-6.340570959333039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69e525f47b7df9%3A0x8ed7bc93f71e8808!2sCitra%20Prima%20Serpong!5e0!3m2!1sen!2sus!4v1767896403152!5m2!1sen!2sus"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  allowfullscreen>
+</iframe>
+
+  </div>
+
+  <div class="note">
+    Lokasi Bank Sampah berada di kawasan Perumahan Citra Prima Serpong.
+  </div>
+</div>
+
+  <script>
+    // ===== Maps link (dari URL yang kamu kasih) =====
+    const mapsUrl = "https://www.google.com/maps/place/Citra+prima+serpong+2/@-6.3593078,106.9205341,15z";
+
+    // tombol unit -> buka maps
+    document.getElementById('btnRosella').addEventListener('click', ()=>{
+      window.open(mapsUrl, "_blank");
+    });
+    document.getElementById('btnPrimaAsri').addEventListener('click', ()=>{
+      window.open(mapsUrl, "_blank");
+    });
+
+    // Auth button behavior (kalau login -> logout)
+    function getSession(){
+      const s1 = localStorage.getItem('simbasa_session');
+      const s2 = sessionStorage.getItem('simbasa_session_temp');
+      try { return JSON.parse(s1 || s2 || 'null'); } catch(e){ return null; }
+    }
+    function clearSession(){
+      localStorage.removeItem('simbasa_session');
+      sessionStorage.removeItem('simbasa_session_temp');
+    }
+    const authBtn = document.getElementById('authBtn');
+    const sess = getSession();
+    if(sess && sess.email){
+      authBtn.textContent = 'Logout';
+      authBtn.href = '#';
+      authBtn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        clearSession();
+        location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

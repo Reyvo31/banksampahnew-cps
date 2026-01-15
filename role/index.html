@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pilih Peran - SIMBASA-CPS</title>
+  <style>
+    :root{
+      --g950:#052e22; --g900:#064e3b; --g600:#16a34a;
+      --bg:#f0fdf4; --card:#dcfce7; --line:#86efac; --white:#fff;
+      --shadow:0 14px 30px rgba(2,44,31,.16);
+      --r28:28px; --r18:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg); color:var(--g950);
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:16px;
+    }
+    .wrap{
+      width:min(980px,100%);
+      background:var(--card); border:1px solid var(--line);
+      border-radius:var(--r28); box-shadow:var(--shadow);
+      padding:34px 18px; text-align:center;
+    }
+    h1{margin:0;font-size:40px;font-weight:950}
+    .brand{margin-top:18px;display:flex;gap:12px;justify-content:center;align-items:center}
+    .logo{
+      width:64px;height:64px;border-radius:999px;background:#ffffffaa;
+      border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+    .logo img{width:54px;height:54px;object-fit:contain}
+    .desc{margin:22px auto 0;max-width:680px;font-size:18px;color:var(--g900);line-height:1.7}
+    h2{margin:18px 0 0;font-size:26px;font-weight:950}
+    .row{margin-top:22px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+    .btn{
+      width:min(280px,100%);
+      padding:18px 16px;border-radius:var(--r18);
+      background:var(--white); border:2px solid transparent;
+      cursor:pointer; font-size:18px; font-weight:950; color:var(--g950);
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(2,44,31,.12);border-color:var(--line)}
+    .btn small{display:block;margin-top:6px;font-size:12px;font-weight:800;color:var(--g900)}
+    .back{margin-top:16px;font-size:12px;color:var(--g900);font-weight:900;text-decoration:underline;display:inline-block}
+    @media(max-width:560px){
+      h1{font-size:30px} .desc{font-size:15px} h2{font-size:20px} .btn{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Selamat Datang di SIMBASA-CPS</h1>
+
+    <div class="brand">
+      <div class="logo">
+        <img src="../asset/img/Logo Bank Sampah.png" alt="Logo">
+      </div>
+      <b>SIMBASA-CPS</b>
+    </div>
+
+    <div class="desc">
+      Silakan pilih peran untuk melanjutkan proses masuk ke sistem.
+    </div>
+
+    <h2>Daftar Peran Pengguna</h2>
+
+    <div class="row">
+      <button class="btn" data-role="pengurus">
+        Pengurus
+        <small>Login khusus pengurus</small>
+      </button>
+      <button class="btn" data-role="nasabah">
+        Nasabah
+        <small>Login / Daftar sebagai nasabah</small>
+      </button>
+      <button class="btn" data-role="dlh">
+        Dinas Lingkungan<br/>Hidup
+        <small>Login khusus DLH </small>
+      </button>
+    </div>
+
+    <a class="back" href="../index.html">Kembali ke Beranda</a>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-role]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const role = b.getAttribute('data-role');
+        localStorage.setItem('simbasa_role', role);
+        location.href = "../auth/index.html?role=" + encodeURIComponent(role);
+      });
+    });
+  </script>
+</body>
+</html>

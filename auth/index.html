@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Daftar - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --ink:#052e22;
+      --muted:#14532d;
+
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    a{text-decoration:none;color:inherit}
+
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 34px}
+
+    .top{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#ffffff);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{
+      width:42px;height:42px;object-fit:contain;border-radius:14px;background:#fff;
+      border:1px solid var(--line);padding:6px;
+    }
+    .brand .t1{font-weight:950;letter-spacing:.6px;font-size:12px;color:var(--g-950);line-height:1}
+    .brand .t2{font-size:10px;color:var(--muted);margin-top:4px;line-height:1}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:var(--pill);
+      background:var(--soft2);
+      border:1px solid var(--line);
+      font-size:12px;font-weight:900;
+      color:var(--g-950);
+      cursor:pointer;
+    }
+    .pill.primary{background:var(--g-600);color:#fff;border-color:transparent}
+    .pill.ghost{background:#fff}
+
+    .grid{margin-top:14px;display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+    .card{
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#ffffff);
+      padding:18px;
+    }
+    .hover{transition:transform .18s ease, box-shadow .18s ease}
+    .hover:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+    .title{margin:0;font-size:20px;font-weight:950;color:var(--g-950)}
+    .sub{margin-top:6px;font-size:12px;line-height:1.7;color:var(--muted);max-width:560px}
+
+    .tabs{
+      margin-top:14px;display:flex;gap:8px;
+      background:var(--soft2);border:1px solid var(--line);
+      padding:6px;border-radius:var(--pill);width:fit-content;
+    }
+    .tabbtn{
+      border:none;cursor:pointer;
+      padding:10px 12px;border-radius:var(--pill);
+      font-size:12px;font-weight:950;
+      background:transparent;color:var(--g-950);
+    }
+    .tabbtn.active{background:var(--g-700);color:#fff}
+
+    .msg{
+      display:none;
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:var(--r14);
+      border:1px solid var(--line);
+      background:var(--soft2);
+      color:var(--g-950);
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    label{font-size:12px;font-weight:900;color:var(--g-950)}
+    .field{margin-top:10px}
+    .input{
+      margin-top:6px;
+      width:100%;
+      border:1px solid var(--line);
+      background:#fff;
+      padding:12px 12px;
+      border-radius:var(--r14);
+      font-size:13px;
+      outline:none;
+    }
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+    .btn{
+      width:100%;
+      margin-top:14px;
+      border:none;
+      cursor:pointer;
+      background:var(--g-600);
+      color:#fff;
+      padding:12px 14px;
+      border-radius:var(--pill);
+      font-weight:950;
+      font-size:13px;
+    }
+    .btn.secondary{background:var(--g-700)}
+
+    .tiny{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+    .linkbtn{border:none;background:transparent;color:var(--g-700);font-weight:950;cursor:pointer;padding:0}
+
+    .side h3{margin:0;font-size:16px;font-weight:950;color:var(--g-950)}
+    .sidebox{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+    .info{
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:12px;
+    }
+    .info b{color:var(--g-950);font-size:12px}
+    .info p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .side{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- TOP -->
+    <div class="top">
+      <a href="../index.html" class="brand">
+        <img src="../asset/img/Logo Bank Sampah.png" alt="Logo">
+        <div>
+          <div class="t1">SIMBASA-CPS</div>
+          <div class="t2">Bank Sampah Citra Prima Serpong</div>
+        </div>
+      </a>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <a class="pill" href="../index.html">← Kembali ke Beranda</a>
+        <a class="pill ghost" href="../role/index.html">Pilih Role</a>
+        <a class="pill primary" href="../index.html#informasi">Lihat Informasi</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- FORM -->
+      <div class="card hover">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h1 class="title" id="pageTitle">Masuk / Daftar</h1>
+            <div class="sub" id="pageSub">
+              Login untuk melihat informasi dengan akses penuh. Jika belum punya akun, daftar sebagai nasabah.
+              (Versi prototype: data disimpan di browser).
+            </div>
+          </div>
+
+          <div class="tabs" id="tabsBox">
+            <button id="tabLogin" class="tabbtn active" type="button">Login</button>
+            <button id="tabReg" class="tabbtn" type="button">Daftar</button>
+          </div>
+        </div>
+
+        <div id="msg" class="msg"></div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" style="margin-top:10px;">
+          <div class="field">
+            <label>Email</label>
+            <input id="loginEmail" class="input" type="email" placeholder="contoh: nama@email.com" required>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+              <input id="loginPass" class="input" style="margin-top:0;flex:1;" type="password" placeholder="Masukkan password" required>
+              <button id="toggleLogin" type="button" class="pill" style="padding:12px 12px;background:#fff;">👁️</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-weight:800;">
+              <input id="remember" type="checkbox">
+              Ingat saya
+            </label>
+            <button type="button" id="forgot" class="linkbtn">Lupa password?</button>
+          </div>
+
+          <button class="btn secondary" type="submit">Login</button>
+
+          <div class="tiny" id="toRegisterHint">
+            Belum punya akun?
+            <button type="button" id="goReg" class="linkbtn">Daftar</button>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM (NASABAH ONLY) -->
+        <form id="regForm" style="margin-top:10px;display:none;">
+          <div class="field">
+            <label>Nama Lengkap</label>
+            <input id="regName" class="input" type="text" placeholder="Nama sesuai KTP" required>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>No. HP</label>
+              <input id="regPhone" class="input" type="tel" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="field">
+              <label>No. Rumah (opsional)</label>
+              <input id="regHouse" class="input" type="text" placeholder="Contoh: A1/12">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Email</label>
+            <input id="regEmail" class="input" type="email" placeholder="contoh: nama@email.com" required>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label>Password</label>
+              <input id="regPass" class="input" type="password" placeholder="Minimal 6 karakter" minlength="6" required>
+            </div>
+            <div class="field">
+              <label>Konfirmasi Password</label>
+              <input id="regPass2" class="input" type="password" placeholder="Ulangi password" minlength="6" required>
+            </div>
+          </div>
+
+          <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:var(--muted);font-size:12px;line-height:1.6;font-weight:800;">
+            <input id="agree" type="checkbox" required style="margin-top:2px;">
+            Saya menyetujui bahwa data digunakan untuk keperluan pencatatan dan layanan bank sampah.
+          </label>
+
+          <button class="btn" type="submit">Daftar Akun</button>
+
+          <div class="tiny">
+            Sudah punya akun?
+            <button type="button" id="goLogin" class="linkbtn">Login</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SIDE -->
+      <div class="card hover side">
+        <h3 id="sideTitle">Kenapa pakai SIMBASA-CPS?</h3>
+        <div class="sidebox" id="sideBox">
+          <div class="info">
+            <b>Transparan</b>
+            <p>Riwayat setoran dan saldo tabungan dapat dipantau dengan jelas.</p>
+          </div>
+          <div class="info">
+            <b>Mudah</b>
+            <p>Pendaftaran dan akses informasi dibuat sederhana untuk nasabah.</p>
+          </div>
+          <div class="info">
+            <b>Tercatat</b>
+            <p>Data lebih rapi untuk kebutuhan pelaporan dan evaluasi pengelolaan.</p>
+          </div>
+        </div>
+
+        <div id="staffHint" style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6;display:none;">
+          Catatan: akun Pengurus/DLH dibuat oleh admin. Jika lupa password, hubungi pengurus sistem.
+        </div>
+
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);line-height:1.6;">
+          Tips: gunakan email aktif agar nanti mudah integrasi notifikasi/OTP ketika sistem sudah pakai database.
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  // helpers
+  const $ = (id) => document.getElementById(id);
+
+  function showMsg(text){
+    const box = $('msg');
+    box.textContent = text;
+    box.style.display = 'block';
+    setTimeout(()=>{ box.style.display = 'none'; }, 3500);
+  }
+
+  // tabs
+  function setMode(mode){
+    const isLogin = mode === 'login';
+    $('tabLogin').classList.toggle('active', isLogin);
+    $('tabReg').classList.toggle('active', !isLogin);
+    $('loginForm').style.display = isLogin ? 'block' : 'none';
+    $('regForm').style.display = isLogin ? 'none' : 'block';
+
+    const url = new URL(location.href);
+    url.searchParams.set('mode', mode);
+    history.replaceState({}, '', url.toString());
+  }
+
+  // storage
+  function loadUsers(){
+    try { return JSON.parse(localStorage.getItem('simbasa_users') || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveUsers(users){
+    localStorage.setItem('simbasa_users', JSON.stringify(users));
+  }
+  function setSession(email, remember){
+    const payload = JSON.stringify({ email, at: Date.now() });
+    if (remember) localStorage.setItem('simbasa_session', payload);
+    else sessionStorage.setItem('simbasa_session_temp', payload);
+  }
+
+  // ===== ROLE DARI URL =====
+  const params = new URLSearchParams(location.search);
+  const roleFromUrl = (params.get("role") || "nasabah").toLowerCase(); // nasabah | pengurus | dlh
+  localStorage.setItem("simbasa_role", roleFromUrl);
+
+  // ===== SEED AKUN KHUSUS (DLH & PENGURUS) =====
+  function ensureStaffAccounts(){
+    const users = loadUsers();
+
+    const staffDefaults = [
+      { name: "Admin Pengurus", phone: "-", house: "-", email: "pengurus@simbasa.id", pass: "pengurus123", role: "pengurus" },
+      { name: "Regulator DLH",   phone: "-", house: "-", email: "dlh@simbasa.id",      pass: "dlh123",      role: "dlh" }
+    ];
+
+    let changed = false;
+    for (const acc of staffDefaults){
+      const exists = users.some(u => (u.email || "").toLowerCase() === acc.email.toLowerCase());
+      if (!exists){
+        users.push(acc);
+        changed = true;
+      }
+    }
+    if (changed) saveUsers(users);
+  }
+  ensureStaffAccounts();
+
+  // ===== UI: NASABAH BOLEH DAFTAR, STAFF TIDAK =====
+  function lockRegisterIfStaff(){
+    if (roleFromUrl !== "nasabah") {
+      $('tabReg').style.display = 'none';
+      $('regForm').style.display = 'none';
+      setMode('login');
+
+      const sub = document.querySelector('.sub');
+      if (sub) sub.textContent = "Login khusus " + roleFromUrl.toUpperCase() + ". (Versi prototype: data disimpan di browser).";
+    }
+  }
+  lockRegisterIfStaff();
+
+  // init tab mode
+  $('tabLogin').addEventListener('click', ()=>setMode('login'));
+  $('tabReg').addEventListener('click', ()=>setMode('register'));
+  $('goReg').addEventListener('click', ()=>setMode('register'));
+  $('goLogin').addEventListener('click', ()=>setMode('login'));
+
+  const init = (new URLSearchParams(location.search).get('mode') || 'login').toLowerCase();
+  setMode(init === 'register' ? 'register' : 'login');
+
+  // toggle password
+  $('toggleLogin').addEventListener('click', ()=>{
+    $('loginPass').type = $('loginPass').type === 'password' ? 'text' : 'password';
+  });
+
+  // forgot
+  $('forgot').addEventListener('click', ()=>{
+    showMsg('Fitur lupa password belum aktif di prototype. (Nanti bisa pakai email/OTP).');
+  });
+
+  // ===== REGISTER (NASABAH SAJA) =====
+  $('regForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    if (roleFromUrl !== "nasabah") {
+      showMsg("Role ini tidak bisa daftar. Hanya NASABAH yang bisa daftar.");
+      return;
+    }
+
+    const name = $('regName').value.trim();
+    const phone = $('regPhone').value.trim();
+    const house = $('regHouse').value.trim();
+    const email = $('regEmail').value.trim().toLowerCase();
+    const pass = $('regPass').value;
+    const pass2 = $('regPass2').value;
+
+    if (pass !== pass2) return showMsg('Konfirmasi password tidak sama.');
+    if (pass.length < 6) return showMsg('Password minimal 6 karakter.');
+
+    const users = loadUsers();
+    if (users.some(u => (u.email||'').toLowerCase() === email)) return showMsg('Email sudah terdaftar. Silakan login.');
+
+    users.push({ name, phone, house, email, pass, role: "nasabah" });
+    saveUsers(users);
+
+    showMsg('Berhasil daftar! Silakan login.');
+    setMode('login');
+    $('loginEmail').value = email;
+    $('loginPass').value = pass;
+  });
+
+  // ===== LOGIN (NASABAH BALIK LANDING, STAFF LANGSUNG DASHBOARD) =====
+  $('loginForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    const email = $('loginEmail').value.trim().toLowerCase();
+    const pass = $('loginPass').value;
+    const remember = $('remember').checked;
+
+    const users = loadUsers();
+    const user = users.find(u => (u.email||'').toLowerCase() === email && u.pass === pass);
+
+    if (!user) return showMsg('Email atau password salah.');
+
+    const role = (user.role || roleFromUrl || "nasabah").toLowerCase();
+
+    // kalau user mencoba login tidak sesuai role halaman
+    // contoh: lagi di auth?role=dlh tapi login nasabah
+    if (roleFromUrl !== role) {
+      showMsg("Role akun tidak sesuai. Silakan login sesuai peran: " + roleFromUrl.toUpperCase());
+      return;
+    }
+
+    setSession(email, remember);
+    localStorage.setItem("simbasa_role", role);
+
+    showMsg('Login berhasil! Mengarahkan...');
+
+    setTimeout(()=>{
+      if (role === "nasabah") location.href = "../index.html";                  // balik landing
+      else if (role === "dlh") location.href = "../dashboard/DLH/index.html";   // langsung dashboard DLH
+      else if (role === "pengurus") location.href = "../dashboard/pengurus/index.html";
+      else location.href = "../index.html";
+    }, 600);
+  });
+</script>
+
+  
+</body>
+</html>

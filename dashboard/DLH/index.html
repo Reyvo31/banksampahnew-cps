@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard DLH - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-650:#0b7a3b;
+      --g-600:#16a34a;
+      --g-550:#1db954;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --ink:#052e22;
+      --muted:#14532d;
+
+      --shadow:0 14px 34px rgba(2,44,31,.16);
+      --shadow2:0 10px 22px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    a{color:inherit;text-decoration:none}
+    button,input{font-family:inherit}
+
+    /* layout */
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 280px 1fr;
+    }
+    .sidebar{
+      background:linear-gradient(180deg, #dff7e5 0%, #cfeeda 100%);
+      border-right:1px solid rgba(6,95,70,.25);
+      padding:18px 16px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:10px 10px;
+      border-radius:var(--r22);
+    }
+    .logo{
+      width:58px;height:58px;border-radius:20px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.25);
+      display:grid;place-items:center;
+      overflow:hidden;
+    }
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .brand h1{
+      margin:0;
+      font-size:20px;
+      font-weight:950;
+      letter-spacing:.2px;
+      color:var(--g-950);
+    }
+
+    .sideNav{
+      margin-top:6px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding-top:6px;
+      border-top:1px solid rgba(6,95,70,.25);
+    }
+
+    .navItem{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 14px;
+      border-radius:16px;
+      cursor:pointer;
+      user-select:none;
+      color:var(--g-950);
+      font-weight:900;
+      border:1px solid transparent;
+      background:transparent;
+      transition:transform .14s ease, box-shadow .14s ease, background .14s ease, border-color .14s ease;
+    }
+    .navItem:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 22px rgba(2,44,31,.10);
+      background:rgba(255,255,255,.55);
+      border-color:rgba(6,95,70,.18);
+    }
+    .navItem.active{
+      background:#fff;
+      border-color:rgba(6,95,70,.22);
+      box-shadow:0 12px 28px rgba(2,44,31,.12);
+    }
+    .navIcon{
+      width:28px;height:28px;
+      display:grid;place-items:center;
+      border-radius:10px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.20);
+    }
+    .navIcon svg{width:18px;height:18px;fill:var(--g-950)}
+
+    .sideBottom{
+      margin-top:auto;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      padding-top:12px;
+      border-top:1px solid rgba(6,95,70,.25);
+    }
+    .logoutBtn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      padding:16px 16px;
+      border-radius:28px;
+      background:linear-gradient(180deg, #1d6b2a, #114e1f);
+      color:#fff;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      box-shadow:0 16px 32px rgba(2,44,31,.18);
+      transition:transform .14s ease;
+    }
+    .logoutBtn:hover{transform:translateY(-2px)}
+    .copyright{
+      text-align:center;
+      font-size:12px;
+      color:rgba(5,46,34,.85);
+      line-height:1.5;
+      padding:8px 6px 2px;
+    }
+
+    /* main */
+    .main{
+      padding:18px 18px 24px;
+    }
+    .topbar{
+      border-radius:var(--r28);
+      border:1px solid rgba(6,95,70,.25);
+      background:linear-gradient(180deg, #cfe3d2 0%, #c6dcc9 100%);
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .topLinks{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      padding-left:6px;
+    }
+    .topLink{
+      font-weight:950;
+      color:rgba(5,46,34,.92);
+      padding:10px 14px;
+      border-radius:var(--pill);
+      background:rgba(255,255,255,.45);
+      border:1px solid rgba(6,95,70,.18);
+      cursor:pointer;
+      user-select:none;
+      transition:transform .14s ease;
+    }
+    .topLink:hover{transform:translateY(-1px)}
+    .topLink.active{
+      background:linear-gradient(180deg, #dff7e5, #c9f2d8);
+      border-color:rgba(22,163,74,.28);
+      box-shadow:0 10px 22px rgba(2,44,31,.12);
+    }
+
+    .topRight{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-left:auto;
+    }
+    .bell{
+      width:44px;height:44px;border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.50);
+      border:1px solid rgba(6,95,70,.18);
+      cursor:pointer;
+      transition:transform .14s ease;
+    }
+    .bell:hover{transform:translateY(-1px)}
+    .bell svg{width:20px;height:20px;fill:var(--g-950)}
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 14px;
+      border-radius:22px;
+      background:rgba(255,255,255,.50);
+      border:1px solid rgba(6,95,70,.18);
+      min-width:220px;
+      justify-content:flex-end;
+    }
+    .avatar{
+      width:46px;height:46px;border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.20);
+      overflow:hidden;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .pText{
+      display:flex;flex-direction:column;line-height:1.1;
+      text-align:right;
+    }
+    .pText .name{font-weight:950;color:var(--g-950)}
+    .pText .role{font-weight:900;color:rgba(5,46,34,.78);margin-top:4px}
+
+    .content{
+      margin-top:16px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .crumb{
+      font-size:18px;
+      font-weight:950;
+      color:rgba(5,46,34,.90);
+    }
+    .crumb span{font-weight:850;color:rgba(5,46,34,.70)}
+    .h1{
+      margin:0;
+      font-size:48px;
+      font-weight:950;
+      color:var(--g-900);
+      letter-spacing:.2px;
+    }
+
+    /* row / cards */
+    .row{
+      display:grid;
+      grid-template-columns: 1.2fr .9fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .card{
+      border-radius:var(--r22);
+      background:linear-gradient(180deg, #ffffff 0%, #f8fffb 100%);
+      border:1px solid rgba(6,95,70,.20);
+      box-shadow:0 12px 24px rgba(2,44,31,.10);
+      padding:16px;
+      position:relative;
+    }
+    .card.soft{
+      background:linear-gradient(180deg, #dff6e5 0%, #d2f0dd 100%);
+    }
+
+    .stat{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+    .statIcon{
+      width:38px;height:38px;border-radius:14px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.18);
+      display:grid;place-items:center;
+    }
+    .statIcon svg{width:18px;height:18px;fill:var(--g-950)}
+    .statTitle{
+      font-weight:950;
+      font-size:20px;
+      color:var(--g-950);
+      margin:0;
+    }
+    .statValue{
+      margin-top:8px;
+      font-weight:950;
+      font-size:20px;
+      color:var(--g-950);
+    }
+    .statValue.small{font-size:18px}
+
+    .stat.dark{
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      color:#fff;
+      border:none;
+    }
+    .stat.dark .statTitle,
+    .stat.dark .statValue{color:#fff}
+    .stat.dark .statIcon{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18)}
+    .stat.dark .statIcon svg{fill:#fff}
+
+    .unitBox{
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      border:none;
+      color:#fff;
+      padding:16px;
+      border-radius:var(--r22);
+      box-shadow:0 14px 30px rgba(2,44,31,.16);
+    }
+    .unitBox h3{
+      margin:0;
+      font-size:18px;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .unitPills{
+      margin-top:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .unitPill{
+      background:rgba(220,252,231,.90);
+      color:var(--g-950);
+      border-radius:14px;
+      padding:10px 12px;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    /* month picker button */
+    .toolbar{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      align-items:center;
+      position:relative;
+      z-index:5;
+    }
+    .monthBtn{
+      border:none;
+      cursor:pointer;
+      padding:14px 16px;
+      border-radius:14px;
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      color:#fff;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:280px;
+      justify-content:space-between;
+      box-shadow:0 14px 26px rgba(2,44,31,.16);
+    }
+    .monthBtn .left{
+      display:flex;align-items:center;gap:10px;
+    }
+    .monthBtn svg{width:18px;height:18px;fill:#fff}
+    .caret{
+      width:0;height:0;
+      border-left:7px solid transparent;
+      border-right:7px solid transparent;
+      border-top:9px solid rgba(255,255,255,.92);
+      margin-left:8px;
+    }
+
+    .picker{
+      position:absolute;
+      top:56px;
+      right:0;
+      width:310px;
+      border-radius:18px;
+      background:linear-gradient(180deg, #dff6e5 0%, #d2f0dd 100%);
+      border:1px solid rgba(6,95,70,.20);
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:none;
+    }
+    .picker.show{display:block}
+    .pickTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      font-weight:950;
+      color:var(--g-950);
+      margin-bottom:10px;
+    }
+    .pickArrow{
+      width:34px;height:34px;border-radius:12px;
+      border:1px solid rgba(6,95,70,.20);
+      background:rgba(255,255,255,.60);
+      cursor:pointer;
+      display:grid;place-items:center;
+      font-weight:950;
+      color:var(--g-950);
+    }
+    .monthsGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:8px;
+    }
+    .mBtn{
+      border:none;
+      cursor:pointer;
+      border-radius:10px;
+      padding:8px 10px;
+      font-weight:950;
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      color:#fff;
+      font-size:12px;
+      transition:transform .12s ease;
+    }
+    .mBtn:hover{transform:translateY(-1px)}
+    .mBtn.active{
+      background:linear-gradient(180deg, #dff7e5, #c9f2d8);
+      color:var(--g-950);
+      border:1px solid rgba(22,163,74,.30);
+    }
+
+    /* big chart card */
+    .chartCard{
+      margin-top:8px;
+      border-radius:var(--r22);
+      background:#fff;
+      border:1px solid rgba(6,95,70,.20);
+      box-shadow:0 14px 28px rgba(2,44,31,.12);
+      padding:18px 18px 14px;
+    }
+    .chartTitle{
+      font-weight:950;
+      color:var(--g-950);
+      font-size:20px;
+      margin:0 0 10px;
+    }
+    .chartWrap{
+      height:270px;
+      border-radius:18px;
+      background:linear-gradient(180deg, #ffffff 0%, #fbfffd 100%);
+      border:1px solid rgba(6,95,70,.16);
+      padding:12px;
+    }
+    canvas{width:100%;height:100%}
+
+    /* page card */
+    .pageCard{
+      border-radius:var(--r22);
+      background:#fff;
+      border:1px solid rgba(6,95,70,.20);
+      box-shadow:0 14px 28px rgba(2,44,31,.12);
+      padding:16px;
+    }
+    .pageTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .pageH{
+      margin:0;
+      font-size:34px;
+      font-weight:950;
+      color:var(--g-900);
+    }
+
+    /* filters */
+    .filtersRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .unitSelectWrap{
+      position:relative;
+      width:390px;
+      max-width:100%;
+    }
+    .unitSelectBtn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      padding:12px 14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      color:#fff;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      box-shadow:0 12px 22px rgba(2,44,31,.14);
+    }
+    .unitSelectBtn .left{
+      display:flex;align-items:center;gap:10px;
+    }
+    .unitSelectBtn svg{width:18px;height:18px;fill:#fff}
+    .unitMenu{
+      position:absolute;
+      top:48px;
+      left:0;
+      width:100%;
+      border-radius:14px;
+      background:linear-gradient(180deg, #dff6e5 0%, #d2f0dd 100%);
+      border:1px solid rgba(6,95,70,.18);
+      box-shadow:var(--shadow2);
+      overflow:hidden;
+      display:none;
+      z-index:7;
+    }
+    .unitMenu.show{display:block}
+    .unitItem{
+      padding:10px 12px;
+      font-weight:950;
+      color:var(--g-950);
+      border-bottom:1px solid rgba(6,95,70,.16);
+      cursor:pointer;
+      background:rgba(255,255,255,.35);
+    }
+    .unitItem:last-child{border-bottom:none}
+    .unitItem:hover{background:rgba(255,255,255,.55)}
+
+    .searchWrap{
+      position:relative;
+      width:360px;
+      max-width:100%;
+    }
+    .search{
+      width:100%;
+      border-radius:14px;
+      border:1px solid rgba(6,95,70,.20);
+      background:#fff;
+      padding:12px 44px 12px 44px;
+      outline:none;
+      font-weight:900;
+      color:var(--g-950);
+    }
+    .sIcon{
+      position:absolute;
+      left:14px;top:50%;
+      transform:translateY(-50%);
+      width:18px;height:18px;
+      fill:rgba(5,46,34,.85);
+    }
+    .filterIcon{
+      position:absolute;
+      right:14px;top:50%;
+      transform:translateY(-50%);
+      width:18px;height:18px;
+      fill:rgba(5,46,34,.85);
+      opacity:.9;
+    }
+
+    /* table */
+    .tableCard{
+      margin-top:12px;
+      border-radius:18px;
+      background:linear-gradient(180deg, #dff6e5 0%, #d2f0dd 100%);
+      border:1px solid rgba(6,95,70,.16);
+      padding:14px;
+      box-shadow:0 14px 26px rgba(2,44,31,.12);
+    }
+    .tableHeadRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .tableTitle{
+      margin:0;
+      font-size:32px;
+      font-weight:950;
+      color:var(--g-900);
+    }
+    .pager{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .pillBtn{
+      border:none;
+      cursor:pointer;
+      padding:10px 14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+      color:#fff;
+      font-weight:950;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      white-space:nowrap;
+    }
+    .pillBtn.secondary{
+      background:linear-gradient(180deg, #1b5a20 0%, #134a1c 100%);
+    }
+    .pillBtn .tri{
+      width:0;height:0;
+      border-top:7px solid transparent;
+      border-bottom:7px solid transparent;
+      border-left:9px solid rgba(255,255,255,.92);
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin-top:12px;
+      overflow:hidden;
+      border-radius:14px;
+    }
+    thead th{
+      background:rgba(20,83,45,.72);
+      color:#eafff2;
+      font-weight:950;
+      padding:12px 12px;
+      border-right:1px solid rgba(255,255,255,.12);
+      font-size:13px;
+      text-align:center;
+    }
+    thead th:first-child{border-top-left-radius:14px}
+    thead th:last-child{
+      border-right:none;
+      border-top-right-radius:14px
+    }
+    tbody td{
+      background:rgba(220,252,231,.70);
+      border-right:1px solid rgba(5,46,34,.28);
+      border-bottom:1px solid rgba(5,46,34,.28);
+      padding:12px 12px;
+      font-weight:900;
+      font-size:13px;
+      color:rgba(5,46,34,.92);
+    }
+    tbody tr td:last-child{border-right:none}
+    tbody tr:last-child td:first-child{border-bottom-left-radius:14px}
+    tbody tr:last-child td:last-child{border-bottom-right-radius:14px}
+
+    .linkProof{
+      border:none;
+      background:transparent;
+      color:var(--g-900);
+      font-weight:950;
+      cursor:pointer;
+      text-decoration:underline;
+    }
+
+    /* schedule cards */
+    .schedWrap{
+      margin-top:12px;
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(20,83,45,.55), rgba(20,83,45,.45));
+      border:1px solid rgba(6,95,70,.16);
+      padding:16px;
+      box-shadow:0 14px 26px rgba(2,44,31,.12);
+    }
+    .schedTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .schedTitle{
+      margin:0;
+      font-size:18px;
+      font-weight:950;
+      color:#f2fff7;
+      padding:12px 14px;
+      border-radius:14px;
+      background:rgba(255,255,255,.18);
+      border:1px dashed rgba(255,255,255,.40);
+    }
+    .schedGrid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 220px 1fr 1.2fr;
+      gap:12px;
+    }
+    .schedBox{
+      border-radius:14px;
+      background:#fff;
+      border:1px dashed rgba(6,95,70,.40);
+      padding:14px;
+      min-height:86px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-weight:950;
+      color:var(--g-950);
+    }
+    .schedBox.big{
+      justify-content:flex-start;
+      text-align:left;
+      gap:12px;
+    }
+    .schedBox .bigNum{
+      font-size:30px;
+      font-weight:950;
+      color:var(--g-900);
+      line-height:1;
+    }
+    .schedBox .labelSmall{
+      font-size:12px;
+      color:rgba(5,46,34,.75);
+      font-weight:950;
+      margin-top:6px;
+    }
+    .schedMeta{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .schedMeta svg{width:18px;height:18px;fill:var(--g-900)}
+    .schedMeta b{display:block;color:var(--g-900)}
+    .schedMeta span{display:block;font-size:12px;color:rgba(5,46,34,.70);font-weight:900;margin-top:4px}
+    .locationText{
+      font-size:12px;
+      line-height:1.35;
+      color:rgba(5,46,34,.75);
+      font-weight:900;
+      margin-top:6px;
+    }
+
+    /* modal */
+    .modalBack{
+      position:fixed;
+      inset:0;
+      background:rgba(2,44,31,.40);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modalBack.show{display:flex}
+    .modal{
+      width:min(900px, 96vw);
+      border-radius:22px;
+      background:linear-gradient(180deg, #86b285 0%, #7aaa79 100%);
+      border:1px solid rgba(6,95,70,.22);
+      box-shadow:0 22px 60px rgba(2,44,31,.30);
+      padding:16px;
+      position:relative;
+    }
+    .modalClose{
+      position:absolute;
+      top:10px; right:10px;
+      width:40px;height:40px;border-radius:14px;
+      border:none; cursor:pointer;
+      background:rgba(255,255,255,.75);
+      display:grid;place-items:center;
+      font-weight:950;
+      color:var(--g-950);
+    }
+    .modalImg{
+      width:100%;
+      height:360px;
+      border-radius:18px;
+      overflow:hidden;
+      background:#eafff2;
+      border:1px solid rgba(6,95,70,.18);
+    }
+    .modalImg img{width:100%;height:100%;object-fit:cover}
+
+    /* pages */
+    .page{display:none}
+    .page.show{display:block}
+
+    @media (max-width: 1100px){
+      .row{grid-template-columns:1fr}
+      .toolbar{justify-content:flex-start}
+      .monthBtn{min-width:100%}
+      .picker{right:auto;left:0}
+      .schedGrid{grid-template-columns:1fr}
+    }
+    @media (max-width: 900px){
+      .app{grid-template-columns:1fr}
+      .sidebar{position:sticky;top:0;z-index:10}
+      .main{padding:14px}
+      .profile{min-width:unset}
+      .h1{font-size:40px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <!-- kalau logo kamu sudah ada, ganti src ini -->
+          <img src="../../asset/img/Logo Bank Sampah.png" alt="Logo" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <h1>SIMBASA-CPS</h1>
+        </div>
+      </div>
+
+      <div class="sideNav">
+        <div class="navItem active" data-page="pDashboard">
+          <div class="navIcon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 4h8v4h-8v-4zm0-4h8v2h-8v-2z"/></svg>
+          </div>
+          Dashboard
+        </div>
+
+        <div class="navItem" data-page="pTransaksi">
+          <div class="navIcon">
+            <svg viewBox="0 0 24 24"><path d="M6 2h12v2H6V2zm2 4h8l-1 4h-6L8 6zm-4 6h16l-1.5 9h-13L4 12zm6 2v5h2v-5H10zm4 0v5h2v-5h-2z"/></svg>
+          </div>
+          Transaksi Sampah
+        </div>
+
+        <div class="navItem" data-page="pJadwal">
+          <div class="navIcon">
+            <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 6H6v12h14V8zM8 10h4v4H8v-4z"/></svg>
+          </div>
+          Informasi Jadwal
+        </div>
+
+        <div class="navItem" data-page="pData">
+          <div class="navIcon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.92 1.97 3.45V19h7v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          Data Nasabah
+        </div>
+      </div>
+
+      <div class="sideBottom">
+        <button id="btnLogout" class="logout-btn">
+            Keluar
+          <svg width="18" height="18" viewBox="0 0 24 24" style="fill:#fff"><path d="M10 17l1.41-1.41L8.83 13H21v-2H8.83l2.58-2.59L10 7l-7 7 7 7zM3 3h10v2H3v14h10v2H3c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2z"/></svg>
+        </button>
+
+        <div class="copyright">
+          Hak Cipta © 2025 SIMBASA-CPS
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topLinks" id="topLinks">
+          <div class="topLink" data-top="beranda">Beranda</div>
+          <div class="topLink" data-top="layanan">Layanan</div>
+          <div class="topLink" data-top="edukasi">Edukasi</div>
+          <div class="topLink" data-top="informasi">Informasi</div>
+          <div class="topLink" data-top="tentang">Tentang Kami</div>
+        </div>
+
+        <div class="topRight">
+          <div class="bell" title="Notifikasi (dummy)">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          </div>
+
+          <div class="profile">
+            <div class="pText">
+              <div class="name" id="pName">DLH</div>
+              <div class="role" id="pRole">Regulator</div>
+            </div>
+            <div class="avatar">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=60" alt="User">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- PAGE: DASHBOARD -->
+        <section class="page show" id="pDashboard">
+          <div class="crumb">Beranda <span>/ Dashboard</span></div>
+
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <h2 class="h1">Dashboard</h2>
+
+            <div class="toolbar">
+              <button class="monthBtn" id="monthBtn" type="button">
+                <span class="left">
+                  <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 6H6v12h14V8z"/></svg>
+                  <span id="monthLabel">Desember 2025</span>
+                </span>
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="caret"></span>
+                </span>
+              </button>
+
+              <div class="picker" id="picker">
+                <div class="pickTop">
+                  <button class="pickArrow" id="yPrev" type="button">‹</button>
+                  <div id="yearLabel">2025</div>
+                  <button class="pickArrow" id="yNext" type="button">›</button>
+                </div>
+
+                <div class="monthsGrid" id="monthsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="card stat dark">
+              <div class="stat">
+                <div class="statIcon">
+                  <svg viewBox="0 0 24 24"><path d="M7 2h10v2H7V2zm1 4h8l-1 4H9L8 6zm-3 6h14l-1.2 9H6.2L5 12zm6 2v5h2v-5H11z"/></svg>
+                </div>
+                <div>
+                  <div class="statTitle">Total Sampah per-Bulan</div>
+                  <div class="statValue" id="statKg">150.36 Kg</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stat">
+              <div class="stat">
+                <div class="statIcon">
+                  <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13z"/></svg>
+                </div>
+                <div>
+                  <div class="statTitle">Total Nasabah</div>
+                  <div class="statValue small" id="statNasabah">113</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="unitBox" id="unitBox">
+              <h3>
+                Jumlah Nasabah per-Unit
+              </h3>
+              <div class="unitPills">
+                <div class="unitPill"><span>Rosella:</span><span id="uRosella">60</span></div>
+                <div class="unitPill"><span>Prima Asri:</span><span id="uPrima">53</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chartCard">
+            <p class="chartTitle">Tren Pilah Sampah Nasabah per-Unit (Bulan)</p>
+            <div class="chartWrap">
+              <canvas id="chartUnit"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: TRANSAKSI -->
+        <section class="page" id="pTransaksi">
+          <div class="crumb">Beranda <span>/ Transaksi Sampah</span></div>
+
+          <div class="pageTop">
+            <h2 class="pageH">Transaksi Sampah</h2>
+
+            <div class="toolbar">
+              <button class="monthBtn" id="monthBtn2" type="button">
+                <span class="left">
+                  <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 6H6v12h14V8z"/></svg>
+                  <span id="monthLabel2">Desember 2025</span>
+                </span>
+                <span class="caret"></span>
+              </button>
+
+              <div class="picker" id="picker2">
+                <div class="pickTop">
+                  <button class="pickArrow" id="yPrev2" type="button">‹</button>
+                  <div id="yearLabel2">2025</div>
+                  <button class="pickArrow" id="yNext2" type="button">›</button>
+                </div>
+                <div class="monthsGrid" id="monthsGrid2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filtersRow">
+            <div class="unitSelectWrap">
+              <button class="unitSelectBtn" id="unitBtnTx" type="button">
+                <span class="left">
+                  <svg viewBox="0 0 24 24"><path d="M12 2c-1.1 0-2 .9-2 2 0 .2.03.39.08.57L6.2 6.2a2 2 0 0 0-.59 1.42V10c0 .83.5 1.58 1.27 1.9l.73.3V14c0 .8.48 1.52 1.22 1.84l1.28.55V20a2 2 0 0 0 4 0v-3.61l1.28-.55c.74-.32 1.22-1.04 1.22-1.84v-1.8l.73-.3c.77-.32 1.27-1.07 1.27-1.9V7.62c0-.53-.21-1.04-.59-1.42l-3.86-3.86c.05-.18.08-.37.08-.57 0-1.1-.9-2-2-2zm0 4.2 3.4 3.4H8.6L12 6.2z"/></svg>
+                  <span id="unitTxLabel">Bank Sampah Rosella</span>
+                </span>
+                <span class="caret"></span>
+              </button>
+
+              <div class="unitMenu" id="unitMenuTx">
+                <div class="unitItem" data-unit="Rosella">Bank Sampah Rosella</div>
+                <div class="unitItem" data-unit="Prima Asri">Bank Sampah Prima Asri</div>
+                <div class="unitItem" data-unit="Semua">Semua</div>
+              </div>
+            </div>
+
+            <div class="searchWrap">
+              <svg class="sIcon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input class="search" id="searchTx" placeholder="Cari" />
+              <svg class="filterIcon" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zm-7-14v2h18V4H3zm3 8h12v-2H6v2z"/></svg>
+            </div>
+          </div>
+
+          <div class="pageCard" style="margin-top:10px;">
+            <div class="tableCard">
+              <div class="tableHeadRow">
+                <h3 class="tableTitle">Hasil Transaksi Sampah Nasabah</h3>
+                <div class="pager">
+                  <button class="pillBtn secondary" type="button">
+                    Halaman&nbsp;&nbsp; <b id="txPage">1</b> <span class="tri"></span>
+                  </button>
+                  <button class="pillBtn" id="btnShowAllTx" type="button">Tampilkan Semua</button>
+                </div>
+              </div>
+
+              <div style="overflow:auto; margin-top:10px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="min-width:130px">Tanggal</th>
+                      <th style="min-width:160px">Nama Nasabah</th>
+                      <th style="min-width:190px">Nama Bank Sampah</th>
+                      <th style="min-width:170px">Total Penyetoran (Kg)</th>
+                      <th style="min-width:150px">Jenis Sampah</th>
+                      <th style="min-width:120px">Bukti</th>
+                    </tr>
+                  </thead>
+                  <tbody id="txBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: JADWAL -->
+        <section class="page" id="pJadwal">
+          <div class="crumb">Beranda <span>/ Informasi Jadwal</span></div>
+          <h2 class="pageH" style="margin-top:8px;">Informasi Jadwal</h2>
+
+          <div class="schedWrap">
+            <div class="schedTop">
+              <div class="schedTitle">Jadwal Penimbangan Sampah</div>
+
+              <div class="toolbar" style="position:relative;">
+                <button class="monthBtn" id="monthBtn3" type="button" style="min-width:280px;">
+                  <span class="left">
+                    <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 6H6v12h14V8z"/></svg>
+                    <span id="monthLabel3">Januari 2026</span>
+                  </span>
+                  <span class="caret"></span>
+                </button>
+
+                <div class="picker" id="picker3" style="top:56px;">
+                  <div class="pickTop">
+                    <button class="pickArrow" id="yPrev3" type="button">‹</button>
+                    <div id="yearLabel3">2026</div>
+                    <button class="pickArrow" id="yNext3" type="button">›</button>
+                  </div>
+                  <div class="monthsGrid" id="monthsGrid3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 jadwal -->
+            <div id="schedList" style="display:flex; flex-direction:column; gap:14px; margin-top:14px;"></div>
+          </div>
+        </section>
+
+        <!-- PAGE: DATA NASABAH -->
+        <section class="page" id="pData">
+          <div class="crumb">Beranda <span>/ Data Nasabah</span></div>
+
+          <div class="pageTop">
+            <h2 class="pageH">Data Nasabah</h2>
+          </div>
+
+          <div class="filtersRow">
+            <div class="unitSelectWrap">
+              <button class="unitSelectBtn" id="unitBtnData" type="button">
+                <span class="left">
+                  <svg viewBox="0 0 24 24"><path d="M12 2c-1.1 0-2 .9-2 2 0 .2.03.39.08.57L6.2 6.2a2 2 0 0 0-.59 1.42V10c0 .83.5 1.58 1.27 1.9l.73.3V14c0 .8.48 1.52 1.22 1.84l1.28.55V20a2 2 0 0 0 4 0v-3.61l1.28-.55c.74-.32 1.22-1.04 1.22-1.84v-1.8l.73-.3c.77-.32 1.27-1.07 1.27-1.9V7.62c0-.53-.21-1.04-.59-1.42l-3.86-3.86c.05-.18.08-.37.08-.57 0-1.1-.9-2-2-2zm0 4.2 3.4 3.4H8.6L12 6.2z"/></svg>
+                  <span id="unitDataLabel">Semua</span>
+                </span>
+                <span class="caret"></span>
+              </button>
+
+              <div class="unitMenu" id="unitMenuData">
+                <div class="unitItem" data-unit="Semua">Semua</div>
+                <div class="unitItem" data-unit="Rosella">Bank Sampah Rosella</div>
+                <div class="unitItem" data-unit="Prima Asri">Bank Sampah Prima Asri</div>
+              </div>
+            </div>
+
+            <div class="searchWrap">
+              <svg class="sIcon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L20 21.5 21.5 20 15.5 14zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <input class="search" id="searchData" placeholder="Cari" />
+              <svg class="filterIcon" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zm-7-14v2h18V4H3zm3 8h12v-2H6v2z"/></svg>
+            </div>
+          </div>
+
+          <div class="pageCard" style="margin-top:10px;">
+            <div class="tableCard">
+              <div class="tableHeadRow">
+                <h3 class="tableTitle">Hasil Transaksi Sampah Nasabah</h3>
+                <div class="pager">
+                  <button class="pillBtn secondary" type="button">
+                    Halaman&nbsp;&nbsp; <b id="dataPage">1</b> <span class="tri"></span>
+                  </button>
+                  <button class="pillBtn" id="btnShowAllData" type="button">Tampilkan Semua</button>
+                </div>
+              </div>
+
+              <div style="overflow:auto; margin-top:10px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="min-width:180px">Nama Nasabah</th>
+                      <th style="min-width:420px">Alamat</th>
+                      <th style="min-width:210px">Nama Bank Sampah</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dataBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL BUKTI -->
+  <div class="modalBack" id="modalBack">
+    <div class="modal">
+      <button class="modalClose" id="modalClose" type="button">×</button>
+      <div class="modalImg">
+        <!-- ganti src kalau kamu punya foto bukti sendiri -->
+        <img id="modalImg" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=70" alt="Bukti">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========= DATA DUMMY (kamu bebas edit) ========= */
+    const MONTHS_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+    // dashboard stats per bulan (dummy)
+    const dashboardByMonth = {
+      "2025-11": { kg: 150.36, nasabah: 113, unit: { rosella: 60, prima: 53 }, trend: { rosella: 45, prima: 30 } },
+      "2025-12": { kg: 160.10, nasabah: 113, unit: { rosella: 60, prima: 53 }, trend: { rosella: 47, prima: 33 } },
+      "2026-01": { kg: 140.55, nasabah: 120, unit: { rosella: 62, prima: 58 }, trend: { rosella: 50, prima: 35 } }
+    };
+
+    // transaksi (DLH)
+    const txData = [
+      { date:"20/12/2025", name:"Wardah MJ", unit:"Bank Sampah Rosella", kg:4.0, jenis:"Plastik", proof:"https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=70" },
+      { date:"20/12/2025", name:"Nurma Irawati", unit:"Bank Sampah Rosella", kg:5.1, jenis:"Plastik, Kertas", proof:"https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=1600&q=70" },
+      { date:"20/12/2025", name:"Bunga Santika", unit:"Bank Sampah Prima Asri", kg:7.0, jenis:"Plastik, Karet", proof:"https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=70" },
+      { date:"20/12/2025", name:"Irma Kusuma", unit:"Bank Sampah Prima Asri", kg:6.5, jenis:"Logam", proof:"https://images.unsplash.com/photo-1611270629569-8b357cb88da9?auto=format&fit=crop&w=1600&q=70" },
+    ];
+
+    // data nasabah
+    const nasabahData = [
+      { name:"Wardah MJ", alamat:"Jl. Ambarawa CPS 2 Blok HH 2, No.8", unit:"Bank Sampah Rosella" },
+      { name:"Nurma Irawati", alamat:"Jl. Semarang CPS 2 Blok II 1, No.2", unit:"Bank Sampah Rosella" },
+      { name:"Bunga Santika", alamat:"Jl. Ambarawa CPS 2 Blok HH 3, No.20", unit:"Bank Sampah Prima Asri" },
+      { name:"Irma Kusuma", alamat:"Data belum dilengkapi", unit:"Bank Sampah Prima Asri" },
+    ];
+
+    // jadwal (DLH) - 2 kartu
+    const scheduleByMonth = {
+      "2026-01":[
+        {
+          days:"19", label:"Hari lagi!",
+          dateNum:"20", month:"Januari", year:"2026",
+          time:"08.00-11.30",
+          lokasiTitle:"Bank Sampah Rosella",
+          lokasiDetail:"Perumahan Citra Prima Serpong 2 Blok HH 3, RT 003/RW 006, Kelurahan Muncul, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten"
+        },
+        {
+          days:"23", label:"Hari lagi!",
+          dateNum:"24", month:"Januari", year:"2026",
+          time:"08.00-11.30",
+          lokasiTitle:"Bank Sampah Prima Asri",
+          lokasiDetail:"Perumahan Citra Prima Serpong, Kelurahan Kranggan, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten"
+        }
+      ],
+      "2025-12":[
+        {
+          days:"12", label:"Hari yang lalu",
+          dateNum:"20", month:"Desember", year:"2025",
+          time:"08.00-11.30",
+          lokasiTitle:"Bank Sampah Rosella",
+          lokasiDetail:"Perumahan Citra Prima Serpong 2 Blok HH 3, RT 003/RW 006, Kelurahan Muncul, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten"
+        }
+      ]
+    };
+
+    /* ========= HELPERS ========= */
+    const $ = (id)=>document.getElementById(id);
+
+    function formatMonthLabel(key){ // "2025-12"
+      const [yy,mm] = key.split("-");
+      return `${MONTHS_ID[Number(mm)-1]} ${yy}`;
+    }
+
+    function normalizeText(s){ return (s||"").toString().toLowerCase().trim(); }
+
+    /* ========= NAV: sidebar ========= */
+    const navItems = document.querySelectorAll(".navItem");
+    navItems.forEach(i=>{
+      i.addEventListener("click", ()=>{
+        navItems.forEach(x=>x.classList.remove("active"));
+        i.classList.add("active");
+        const page = i.dataset.page;
+        document.querySelectorAll(".page").forEach(p=>p.classList.remove("show"));
+        $(page).classList.add("show");
+
+        // update crumb title active top highlight (biar mirip)
+        if(page==="pDashboard") setTopActive("beranda");
+        if(page==="pTransaksi") setTopActive("beranda");
+        if(page==="pJadwal") setTopActive("beranda");
+        if(page==="pData") setTopActive("beranda");
+      });
+    });
+
+    /* ========= NAV: top links (dummy) ========= */
+    function setTopActive(key){
+      document.querySelectorAll(".topLink").forEach(b=>{
+        b.classList.toggle("active", b.dataset.top===key);
+      });
+    }
+    document.querySelectorAll(".topLink").forEach(b=>{
+      b.addEventListener("click", ()=>setTopActive(b.dataset.top));
+    });
+    setTopActive("beranda");
+
+    /* ========= Logout ========= */
+    $("btnLogout").addEventListener("click", ()=>{
+      // kalau kamu punya session login, bisa hapus sini:
+      // localStorage.removeItem("simbasa_session");
+      // sessionStorage.removeItem("simbasa_session_temp");
+      alert("Logout (dummy). Kalau mau, arahkan ke halaman login.");
+      // contoh:
+      // location.href = "auth/index.html?role=dlh&mode=login";
+    });
+
+    /* ========= Month Picker (reusable) ========= */
+    function initMonthPicker(opts){
+      const {
+        btnId, labelId, pickerId, yPrevId, yNextId, yearLabelId, gridId,
+        initialYear, initialMonthIndex, // monthIndex 0-11
+        onPick // (year, monthIndex) => {}
+      } = opts;
+
+      const btn = $(btnId);
+      const label = $(labelId);
+      const picker = $(pickerId);
+      const yPrev = $(yPrevId);
+      const yNext = $(yNextId);
+      const yLabel = $(yearLabelId);
+      const grid = $(gridId);
+
+      let curYear = initialYear;
+      let curMonth = initialMonthIndex;
+
+      function renderGrid(){
+        yLabel.textContent = curYear;
+        grid.innerHTML = "";
+        MONTHS_ID.forEach((m, idx)=>{
+          const b = document.createElement("button");
+          b.className = "mBtn" + (idx===curMonth ? " active" : "");
+          b.type = "button";
+          b.textContent = m;
+          b.addEventListener("click", ()=>{
+            curMonth = idx;
+            label.textContent = `${MONTHS_ID[curMonth]} ${curYear}`;
+            renderGrid();
+            picker.classList.remove("show");
+            onPick(curYear, curMonth);
+          });
+          grid.appendChild(b);
+        });
+      }
+
+      btn.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        picker.classList.toggle("show");
+      });
+
+      yPrev.addEventListener("click", ()=>{
+        curYear -= 1;
+        renderGrid();
+      });
+      yNext.addEventListener("click", ()=>{
+        curYear += 1;
+        renderGrid();
+      });
+
+      document.addEventListener("click", (e)=>{
+        if(!picker.contains(e.target) && !btn.contains(e.target)){
+          picker.classList.remove("show");
+        }
+      });
+
+      // init
+      label.textContent = `${MONTHS_ID[curMonth]} ${curYear}`;
+      renderGrid();
+
+      return {
+        getKey: ()=>`${curYear}-${String(curMonth+1).padStart(2,"0")}`,
+        setKey: (yy, mmIndex)=>{
+          curYear = yy;
+          curMonth = mmIndex;
+          label.textContent = `${MONTHS_ID[curMonth]} ${curYear}`;
+          renderGrid();
+          onPick(curYear, curMonth);
+        }
+      };
+    }
+
+    /* ========= Chart (canvas bar sederhana) ========= */
+    function drawUnitChart(canvas, rosellaValue, primaValue){
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width = canvas.clientWidth * devicePixelRatio;
+      const H = canvas.height = canvas.clientHeight * devicePixelRatio;
+
+      ctx.clearRect(0,0,W,H);
+
+      // padding
+      const padL = 44*devicePixelRatio;
+      const padR = 18*devicePixelRatio;
+      const padT = 14*devicePixelRatio;
+      const padB = 36*devicePixelRatio;
+
+      // axis
+      ctx.strokeStyle = "rgba(5,46,34,.55)";
+      ctx.lineWidth = 2*devicePixelRatio;
+
+      // Y axis
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, H-padB);
+      ctx.stroke();
+
+      // X axis
+      ctx.beginPath();
+      ctx.moveTo(padL, H-padB);
+      ctx.lineTo(W-padR, H-padB);
+      ctx.stroke();
+
+      const maxV = Math.max(100, rosellaValue, primaValue);
+      const toY = (v)=> (H-padB) - ((H-padB-padT) * (v/maxV));
+
+      // bars
+      const barW = 70*devicePixelRatio;
+      const gap = 70*devicePixelRatio;
+      const startX = padL + 70*devicePixelRatio;
+
+      const bars = [
+        { label:"Rosella", v:rosellaValue, color:"#134a1c" },
+        { label:"Prima Asri", v:primaValue, color:"#7db27f" },
+      ];
+
+      bars.forEach((b, i)=>{
+        const x = startX + i*(barW+gap);
+        const y = toY(b.v);
+        const h = (H-padB) - y;
+
+        // rounded rect
+        ctx.fillStyle = b.color;
+        roundRect(ctx, x, y, barW, h, 12*devicePixelRatio);
+        ctx.fill();
+
+        // value
+        ctx.fillStyle = "rgba(5,46,34,.92)";
+        ctx.font = `${18*devicePixelRatio}px system-ui`;
+        ctx.textAlign = "center";
+        ctx.fillText(String(b.v), x+barW/2, y - 8*devicePixelRatio);
+
+        // label
+        ctx.fillStyle = "rgba(5,46,34,.85)";
+        ctx.font = `${14*devicePixelRatio}px system-ui`;
+        ctx.fillText(b.label, x+barW/2, H - 12*devicePixelRatio);
+      });
+
+      // y ticks labels (0,50,100)
+      ctx.fillStyle = "rgba(5,46,34,.85)";
+      ctx.textAlign = "right";
+      ctx.font = `${14*devicePixelRatio}px system-ui`;
+      [0,50,100].forEach(t=>{
+        const y = toY(t);
+        ctx.fillText(String(t), padL - 10*devicePixelRatio, y + 5*devicePixelRatio);
+      });
+
+      function roundRect(ctx, x, y, w, h, r){
+        const rr = Math.min(r, w/2, h/2);
+        ctx.beginPath();
+        ctx.moveTo(x+rr, y);
+        ctx.arcTo(x+w, y, x+w, y+h, rr);
+        ctx.arcTo(x+w, y+h, x, y+h, rr);
+        ctx.arcTo(x, y+h, x, y, rr);
+        ctx.arcTo(x, y, x+w, y, rr);
+        ctx.closePath();
+      }
+    }
+
+    /* ========= Render Dashboard ========= */
+    function renderDashboard(monthKey){
+      const data = dashboardByMonth[monthKey] || dashboardByMonth["2025-12"];
+      $("statKg").textContent = (data.kg.toFixed(2)) + " Kg";
+      $("statNasabah").textContent = data.nasabah;
+      $("uRosella").textContent = data.unit.rosella;
+      $("uPrima").textContent = data.unit.prima;
+
+      drawUnitChart($("chartUnit"), data.trend.rosella, data.trend.prima);
+    }
+
+    /* ========= Render Transaksi ========= */
+    let txUnitFilter = "Rosella";
+    function renderTx(){
+      const q = normalizeText($("searchTx").value);
+      const unit = txUnitFilter;
+
+      let rows = txData.filter(r=>{
+        const matchUnit =
+          unit==="Semua" ? true :
+          (unit==="Rosella" ? r.unit.includes("Rosella") :
+           unit==="Prima Asri" ? r.unit.includes("Prima Asri") : true);
+
+        const hay = normalizeText([r.date,r.name,r.unit,r.kg,r.jenis].join(" "));
+        const matchQ = q ? hay.includes(q) : true;
+
+        return matchUnit && matchQ;
+      });
+
+      const tb = $("txBody");
+      tb.innerHTML = "";
+
+      rows.forEach(r=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align:center">${r.date}</td>
+          <td style="text-align:center">${r.name}</td>
+          <td style="text-align:center">${r.unit}</td>
+          <td style="text-align:center">${r.kg} Kg</td>
+          <td style="text-align:center">${r.jenis}</td>
+          <td style="text-align:center">
+            <button class="linkProof" data-proof="${r.proof}">Klik di sini!</button>
+          </td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      // bind modal
+      tb.querySelectorAll(".linkProof").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          $("modalImg").src = btn.dataset.proof;
+          $("modalBack").classList.add("show");
+        });
+      });
+    }
+
+    /* ========= Render Data Nasabah ========= */
+    let dataUnitFilter = "Semua";
+    function renderNasabah(){
+      const q = normalizeText($("searchData").value);
+      const unit = dataUnitFilter;
+
+      let rows = nasabahData.filter(r=>{
+        const matchUnit =
+          unit==="Semua" ? true :
+          (unit==="Rosella" ? r.unit.includes("Rosella") :
+           unit==="Prima Asri" ? r.unit.includes("Prima Asri") : true);
+
+        const hay = normalizeText([r.name,r.alamat,r.unit].join(" "));
+        const matchQ = q ? hay.includes(q) : true;
+
+        return matchUnit && matchQ;
+      });
+
+      const tb = $("dataBody");
+      tb.innerHTML = "";
+
+      rows.forEach(r=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="text-align:center">${r.name}</td>
+          <td style="text-align:center">${r.alamat}</td>
+          <td style="text-align:center">${r.unit}</td>
+        `;
+        tb.appendChild(tr);
+      });
+    }
+
+    /* ========= Render Jadwal ========= */
+    function renderSchedule(monthKey){
+      const list = scheduleByMonth[monthKey] || scheduleByMonth["2026-01"];
+      const wrap = $("schedList");
+      wrap.innerHTML = "";
+
+      list.forEach(item=>{
+        const block = document.createElement("div");
+        block.className = "schedGrid";
+
+        block.innerHTML = `
+          <div class="schedBox">
+            <div>
+              <div class="bigNum">${item.days}</div>
+              <div class="labelSmall">${item.label}</div>
+            </div>
+          </div>
+
+          <div class="schedBox big">
+            <div class="schedMeta">
+              <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 6H6v12h14V8zM8 10h4v4H8v-4z"/></svg>
+              <div>
+                <b>Tanggal & Waktu</b>
+                <span><b style="color:var(--g-900)">${item.dateNum}</b> ${item.month} ${item.year} &nbsp;&nbsp;&nbsp; Jam ${item.time}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedBox big">
+            <div class="schedMeta">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              <div>
+                <b>Lokasi</b>
+                <div class="locationText">
+                  <b style="color:var(--g-900)">${item.lokasiTitle}</b><br/>
+                  ${item.lokasiDetail}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(block);
+      });
+    }
+
+    /* ========= Modal close ========= */
+    $("modalClose").addEventListener("click", ()=> $("modalBack").classList.remove("show"));
+    $("modalBack").addEventListener("click", (e)=>{
+      if(e.target.id==="modalBack") $("modalBack").classList.remove("show");
+    });
+
+    /* ========= Dropdown unit transaksi ========= */
+    $("unitBtnTx").addEventListener("click", (e)=>{
+      e.stopPropagation();
+      $("unitMenuTx").classList.toggle("show");
+    });
+    $("unitMenuTx").querySelectorAll(".unitItem").forEach(it=>{
+      it.addEventListener("click", ()=>{
+        const u = it.dataset.unit;
+        txUnitFilter = u;
+        $("unitTxLabel").textContent = (u==="Semua") ? "Semua" : ("Bank Sampah " + u);
+        $("unitMenuTx").classList.remove("show");
+        renderTx();
+      });
+    });
+
+    /* ========= Dropdown unit data nasabah ========= */
+    $("unitBtnData").addEventListener("click", (e)=>{
+      e.stopPropagation();
+      $("unitMenuData").classList.toggle("show");
+    });
+    $("unitMenuData").querySelectorAll(".unitItem").forEach(it=>{
+      it.addEventListener("click", ()=>{
+        const u = it.dataset.unit;
+        dataUnitFilter = u;
+        $("unitDataLabel").textContent = (u==="Semua") ? "Semua" : ("Bank Sampah " + u);
+        $("unitMenuData").classList.remove("show");
+        renderNasabah();
+      });
+    });
+
+    document.addEventListener("click", ()=>{
+      $("unitMenuTx").classList.remove("show");
+      $("unitMenuData").classList.remove("show");
+    });
+
+    /* ========= Search ========= */
+    $("searchTx").addEventListener("input", renderTx);
+    $("searchData").addEventListener("input", renderNasabah);
+
+    /* ========= Show All (dummy) ========= */
+    $("btnShowAllTx").addEventListener("click", ()=> alert("Tampilkan Semua (dummy)"));
+    $("btnShowAllData").addEventListener("click", ()=> alert("Tampilkan Semua (dummy)"));
+
+    /* ========= Month pickers (3 tempat) ========= */
+    const picker1 = initMonthPicker({
+      btnId:"monthBtn", labelId:"monthLabel", pickerId:"picker",
+      yPrevId:"yPrev", yNextId:"yNext", yearLabelId:"yearLabel", gridId:"monthsGrid",
+      initialYear:2025, initialMonthIndex:11, // Desember
+      onPick:(yy, mi)=>{
+        const key = `${yy}-${String(mi+1).padStart(2,"0")}`;
+        renderDashboard(key);
+      }
+    });
+
+    const picker2 = initMonthPicker({
+      btnId:"monthBtn2", labelId:"monthLabel2", pickerId:"picker2",
+      yPrevId:"yPrev2", yNextId:"yNext2", yearLabelId:"yearLabel2", gridId:"monthsGrid2",
+      initialYear:2025, initialMonthIndex:11,
+      onPick:()=>{}
+    });
+
+    const picker3 = initMonthPicker({
+      btnId:"monthBtn3", labelId:"monthLabel3", pickerId:"picker3",
+      yPrevId:"yPrev3", yNextId:"yNext3", yearLabelId:"yearLabel3", gridId:"monthsGrid3",
+      initialYear:2026, initialMonthIndex:0, // Januari
+      onPick:(yy, mi)=>{
+        const key = `${yy}-${String(mi+1).padStart(2,"0")}`;
+        renderSchedule(key);
+      }
+    });
+
+    /* ========= Init defaults like desain ========= */
+    // Transaksi default: Rosella
+    txUnitFilter = "Rosella";
+    $("unitTxLabel").textContent = "Bank Sampah Rosella";
+
+    // Data default: Semua
+    dataUnitFilter = "Semua";
+    $("unitDataLabel").textContent = "Semua";
+
+    // Dashboard default: Desember 2025 -> key 2025-12
+    // label sudah “Desember 2025”, kita pakai key 2025-12
+    renderDashboard("2025-12");
+    renderTx();
+    renderNasabah();
+    renderSchedule("2026-01");
+
+    // redraw chart on resize
+    window.addEventListener("resize", ()=>{
+      const key = "2025-12";
+      const data = dashboardByMonth[key] || dashboardByMonth["2025-12"];
+      drawUnitChart($("chartUnit"), data.trend.rosella, data.trend.prima);
+    });
+
+    /* ========= Profile name (kalau kamu simpan di localStorage dari login) ========= */
+    try{
+      const users = JSON.parse(localStorage.getItem("simbasa_users") || "[]");
+      const sess = JSON.parse(localStorage.getItem("simbasa_session") || sessionStorage.getItem("simbasa_session_temp") || "null");
+      if(sess && sess.email){
+        const u = users.find(x => (x.email||"").toLowerCase() === (sess.email||"").toLowerCase());
+        if(u && u.name){
+          // untuk DLH kita biarin tetap "DLH", tapi kalau mau tampilkan nama akun DLH:
+          // $("pName").textContent = u.name;
+        }
+      }
+    }catch(e){}
+  </script>
+  <script>
+  const btn = document.getElementById("btnLogout");
+  if(btn){
+    btn.addEventListener("click", ()=>{
+      // hapus session + role
+      localStorage.removeItem("simbasa_session");
+      sessionStorage.removeItem("simbasa_session_temp");
+      localStorage.removeItem("simbasa_role");
+      // balik ke landing
+      location.href = "../../index.html";
+    });
+  }
+</script>
+
+</body>
+</html>

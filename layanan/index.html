@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Layanan Kami - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --muted:#14532d;
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--g-950);
+    }
+    a{text-decoration:none;color:inherit}
+    html{scroll-behavior:smooth}
+
+    .container{max-width:1100px;margin:0 auto;padding:18px 14px 34px}
+
+    /* Navbar (mirip desain kamu) */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{
+      width:42px;height:42px;object-fit:contain;border-radius:14px;background:#fff;
+      border:1px solid var(--line);padding:6px;
+    }
+    .brand b{font-size:12px;letter-spacing:.6px}
+
+    .navmid{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      padding:6px;
+      border-radius:var(--pill);
+    }
+    .navmid a{
+      padding:10px 14px;border-radius:var(--pill);
+      font-size:12px;font-weight:900;color:var(--g-950);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .navmid a:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .navmid a.active{background:var(--soft3);border:1px solid var(--line)}
+
+    .navright a{
+      padding:10px 14px;border-radius:var(--pill);
+      background:var(--g-600);
+      color:#fff;font-size:12px;font-weight:950;
+      border:1px solid transparent;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+
+    /* Header section abu di desain -> kita bikin hijau soft */
+    .heroStrip{
+      margin-top:14px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft2),#ffffff);
+      padding:34px 18px;
+      text-align:center;
+    }
+    .heroStrip h1{
+      margin:0;
+      font-size:44px;
+      font-weight:950;
+      color:var(--g-950);
+      letter-spacing:.3px;
+    }
+
+    /* Subtitle */
+    .sub{
+      margin:18px auto 0;
+      max-width:760px;
+      text-align:center;
+      font-size:14px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    /* Cards grid */
+    .grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:var(--soft3);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:18px;
+      box-shadow:0 0 0 rgba(0,0,0,0);
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      position:relative;
+      overflow:hidden;
+      min-height:170px;
+    }
+    .card:hover{
+      transform:translateY(-3px);
+      box-shadow:var(--shadow);
+      filter:saturate(1.06);
+    }
+
+    .cardTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .card h3{
+      margin:0;
+      font-size:26px;
+      line-height:1.05;
+      font-weight:950;
+      color:var(--g-950);
+    }
+    .card p{
+      margin:12px 0 0;
+      font-size:13px;
+      line-height:1.7;
+      color:var(--g-900);
+      max-width:520px;
+    }
+
+    /* Icon box kanan (di desain ada kotak kecil) */
+    .ic{
+      width:46px;height:46px;
+      border-radius:14px;
+      background:#ffffff;
+      border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+    }
+    .ic svg{width:22px;height:22px;stroke:var(--g-900)}
+
+    /* Footer */
+    footer{
+      margin-top:26px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+      padding:18px 10px;
+      border-radius:var(--r22);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .heroStrip h1{font-size:36px}
+      .card h3{font-size:22px}
+      .grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      .navmid{display:none}
+      .heroStrip{padding:26px 14px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <div class="nav">
+      <div class="brand">
+        <img src="../asset/img/Logo Bank Sampah.png" alt="Logo">
+        <b>SIMBASA-CPS</b>
+      </div>
+
+      <div class="navmid">
+        <a href="../index.html#beranda">Beranda</a>
+        <a class="active" href="index.html">Layanan</a>
+        <a href="../index.html#edukasi">Edukasi</a>
+        <a href="../index.html#informasi">Informasi</a>
+        <a href="../index.html#tentang">Tentang Kami</a>
+      </div>
+
+      <div class="navright">
+        <a id="authBtn" href="../auth/index.html?mode=login">Masuk/Daftar</a>
+      </div>
+    </div>
+
+    <!-- TITLE STRIP -->
+    <div class="heroStrip">
+      <h1>Layanan Kami</h1>
+    </div>
+
+    <div class="sub">
+      Berbagai layanan kami hadir untuk mendukung pengelolaan sampah yang mudah, transparan, dan informatif bagi nasabah.
+    </div>
+
+    <!-- GRID 2x3 -->
+    <div class="grid">
+
+      <!-- 1 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Penyetoran Sampah</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M3 12a9 9 0 0 1 15-6"/>
+              <path d="M18 6v4h-4"/>
+              <path d="M21 12a9 9 0 0 1-15 6"/>
+              <path d="M6 18v-4h4"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan bagi nasabah untuk menyetorkan sampah yang telah dipilah sesuai jenisnya.
+          Informasi penimbangan dan hasil setoran dicatat oleh pengurus dan dapat dilihat oleh nasabah melalui sistem.
+        </p>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Tabungan Sampah</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M3 7h18"/>
+              <path d="M6 7v14"/>
+              <path d="M18 7v14"/>
+              <path d="M8 11h8"/>
+              <path d="M8 15h8"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan pencatatan saldo tabungan nasabah berdasarkan nilai sampah yang disetorkan.
+          Nasabah dapat memantau saldo tabungan secara transparan dan berkala.
+        </p>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Informasi Harga Sampah</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M20 12V7a2 2 0 0 0-2-2H6L4 7v5l2 2h12a2 2 0 0 0 2-2Z"/>
+              <path d="M7 17a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/>
+              <path d="M9 10h.01"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan penyediaan informasi harga jual sampah terkini sesuai jenisnya.
+          Harga diperbarui oleh pengurus berdasarkan ketentuan mitra pengelola sampah sehingga nasabah memperoleh informasi yang jelas dan terbuka.
+        </p>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Informasi Kegiatan Bank Sampah</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M4 6h16"/>
+              <path d="M6 2v4"/>
+              <path d="M18 2v4"/>
+              <path d="M4 10h16"/>
+              <path d="M6 14h6"/>
+              <path d="M6 18h10"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan penyampaian informasi terkait jadwal pengumpulan sampah, kegiatan bank sampah,
+          serta pengumuman penting lainnya agar nasabah selalu mendapatkan informasi secara tepat waktu.
+        </p>
+      </div>
+
+      <!-- 5 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Riwayat Transaksi</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9"/>
+              <path d="M3 3v6h6"/>
+              <path d="M12 7v6l4 2"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan yang menampilkan riwayat penyetoran sampah nasabah, termasuk tanggal, jenis sampah, berat, dan nilai transaksi.
+          Fitur ini mendukung transparansi dan kepercayaan antara nasabah dan pengurus.
+        </p>
+      </div>
+
+      <!-- 6 -->
+      <div class="card">
+        <div class="cardTop">
+          <h3>Edukasi Pengelolaan Sampah</h3>
+          <div class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M3 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/>
+              <path d="M7 8h10"/>
+              <path d="M7 12h6"/>
+              <path d="M5 19h14"/>
+            </svg>
+          </div>
+        </div>
+        <p>
+          Layanan edukasi yang menyediakan panduan pemilahan sampah, informasi jenis sampah bernilai jual,
+          serta materi peningkatan kesadaran lingkungan bagi nasabah.
+        </p>
+      </div>
+
+    </div>
+
+    <footer>
+      Hak Cipta © 2025 Sistem Manajemen Bank Sampah - Citra Prima Serpong (SIMBASA-CPS).<br/>
+      Seluruh hak dilindungi.
+    </footer>
+
+  </div>
+
+  <script>
+    // Optional: kalau sudah login, tombol "Masuk/Daftar" jadi "Logout"
+    function getSession(){
+      const s1 = localStorage.getItem('simbasa_session');
+      const s2 = sessionStorage.getItem('simbasa_session_temp');
+      try { return JSON.parse(s1 || s2 || 'null'); } catch(e){ return null; }
+    }
+    function clearSession(){
+      localStorage.removeItem('simbasa_session');
+      sessionStorage.removeItem('simbasa_session_temp');
+    }
+
+    const authBtn = document.getElementById('authBtn');
+    const sess = getSession();
+    if(sess && sess.email){
+      authBtn.textContent = 'Logout';
+      authBtn.href = '#';
+      authBtn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        clearSession();
+        location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

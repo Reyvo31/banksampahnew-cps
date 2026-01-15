@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Pengurus - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f3fbf5;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --ink:#052e22;
+      --muted:#14532d;
+
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r16:16px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    a{color:inherit;text-decoration:none}
+
+    .app{
+      display:grid;
+      grid-template-columns: 280px 1fr;
+      min-height:100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .side{
+      background:linear-gradient(180deg,#dff3e2,#d7f0dd);
+      border-right:1px solid rgba(5,46,34,.15);
+      padding:20px 16px;
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;
+      padding:14px 12px;border-radius:22px;
+    }
+    .brand img{width:54px;height:54px;object-fit:contain}
+    .brand b{font-weight:950;font-size:18px;letter-spacing:.2px}
+
+    .hr{margin:14px 0;border-top:1px solid rgba(5,46,34,.2)}
+
+    .nav{
+      display:flex;flex-direction:column;gap:12px;
+      margin-top:10px;
+    }
+    .navbtn{
+      display:flex;align-items:center;gap:12px;
+      padding:14px 14px;border-radius:16px;
+      background:transparent;
+      border:0;
+      cursor:pointer;
+      font-weight:950;
+      color:var(--g-950);
+      font-size:18px;
+      text-align:left;
+    }
+    .navbtn.active{
+      background:#fff;
+      box-shadow:0 10px 20px rgba(2,44,31,.10);
+      border:1px solid rgba(5,46,34,.08);
+    }
+    .navbtn small{display:block;font-size:11px;color:rgba(5,46,34,.7);font-weight:800}
+
+    .logoutWrap{
+      position:absolute;
+      left:16px; right:16px; bottom:18px;
+    }
+    .logout{
+      width:100%;
+      padding:18px 18px;
+      border:none;
+      border-radius:22px;
+      cursor:pointer;
+      background:#184f1b;
+      color:#fff;
+      font-weight:950;
+      display:flex;align-items:center;justify-content:center;gap:12px;
+      box-shadow:0 10px 18px rgba(2,44,31,.12);
+    }
+    .copy{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(5,46,34,.75);
+      text-align:left;
+      padding-left:6px;
+      font-weight:800;
+    }
+
+    /* ===== MAIN ===== */
+    .main{
+      padding:20px 22px 30px;
+    }
+
+    .topbar{
+      background:rgba(6,78,59,.18);
+      border:1px solid rgba(5,46,34,.1);
+      border-radius:22px;
+      padding:14px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      flex-wrap:wrap;
+    }
+    .topnav{
+      display:flex;gap:26px;align-items:center;
+      font-weight:950;
+      color:rgba(5,46,34,.92);
+    }
+    .topnav a{opacity:.9}
+    .topnav a:hover{opacity:1}
+
+    .topright{
+      display:flex;align-items:center;gap:14px;
+    }
+    .bell{
+      width:44px;height:44px;border-radius:14px;
+      background:#dff3e2;
+      border:1px solid rgba(5,46,34,.1);
+      display:grid;place-items:center;
+      font-size:18px;
+    }
+    .profile{
+      display:flex;align-items:center;gap:10px;
+      padding:8px 10px;border-radius:22px;
+      background:rgba(255,255,255,.65);
+      border:1px solid rgba(5,46,34,.12);
+    }
+    .avatar{
+      width:44px;height:44px;border-radius:999px;
+      background:#fff;
+      border:1px solid rgba(5,46,34,.12);
+      overflow:hidden;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .ptext b{display:block;font-weight:950}
+    .ptext small{display:block;color:rgba(5,46,34,.7);font-weight:900}
+
+    .crumb{
+      margin:18px 2px 0;
+      font-weight:950;
+      color:rgba(5,46,34,.7);
+    }
+    .crumb b{color:rgba(5,46,34,.98)}
+    .h1{
+      margin:8px 2px 0;
+      font-size:46px;
+      font-weight:950;
+      color:#184f1b;
+      letter-spacing:.2px;
+    }
+
+    .content{
+      margin-top:14px;
+    }
+
+    .row{
+      display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid rgba(5,46,34,.12);
+      border-radius:18px;
+      box-shadow:0 10px 18px rgba(2,44,31,.10);
+      padding:16px 16px;
+    }
+
+    .statDark{
+      background:#184f1b;
+      color:#fff;
+      border:none;
+      min-width:360px;
+      padding:18px;
+      border-radius:18px;
+      box-shadow:0 12px 18px rgba(2,44,31,.18);
+    }
+    .statDark .t{display:flex;align-items:center;gap:10px;font-weight:950;font-size:18px}
+    .statDark .v{margin-top:10px;font-weight:950;font-size:22px;text-align:center}
+
+    .statLight{
+      min-width:280px;
+      padding:18px;
+      border-radius:18px;
+    }
+    .statLight .t{display:flex;align-items:center;gap:10px;font-weight:950;font-size:18px;color:#184f1b}
+    .statLight .v{margin-top:10px;font-weight:950;font-size:20px;text-align:center;color:#184f1b}
+
+    .unitBox{
+      min-width:320px; background:#184f1b; color:#fff; border:none;
+      padding:18px;border-radius:18px;
+    }
+    .unitBox h3{margin:0;font-size:18px;font-weight:950}
+    .unitLine{
+      margin-top:10px;
+      background:#dcfce7;
+      color:#184f1b;
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:950;
+      display:flex;justify-content:space-between;
+    }
+
+    /* month dropdown */
+    .monthWrap{margin-left:auto}
+    .monthBtn{
+      border:none;cursor:pointer;
+      background:#184f1b;color:#fff;
+      border-radius:14px;
+      padding:14px 16px;
+      font-weight:950;
+      display:flex;align-items:center;gap:10px;
+      min-width:270px;
+      justify-content:space-between;
+      box-shadow:0 10px 18px rgba(2,44,31,.12);
+    }
+    .monthPanel{
+      display:none;
+      position:absolute;
+      margin-top:10px;
+      background:#dff3e2;
+      border:1px solid rgba(5,46,34,.15);
+      border-radius:16px;
+      padding:14px;
+      width:270px;
+      box-shadow:0 18px 26px rgba(2,44,31,.12);
+    }
+    .monthPanel.show{display:block}
+    .monthPanel .head{
+      display:flex;align-items:center;justify-content:space-between;
+      font-weight:950;color:#184f1b;margin-bottom:10px;
+    }
+    .months{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+    .mBtn{
+      border:none;cursor:pointer;
+      padding:8px 10px;border-radius:8px;
+      background:#184f1b;color:#fff;
+      font-weight:950;
+      font-size:12px;
+    }
+    .mBtn.light{
+      background:#dcfce7;color:#184f1b;
+      border:1px solid rgba(5,46,34,.18);
+    }
+
+    /* chart */
+    .chartCard{min-width:min(760px,100%); padding:18px}
+    .chartTitle{font-size:20px;font-weight:950;color:#184f1b;margin:0 0 12px}
+    .chart{
+      height:240px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid rgba(5,46,34,.12);
+      padding:16px;
+      display:flex;
+      align-items:flex-end;
+      gap:80px;
+      justify-content:flex-start;
+    }
+    .barWrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .bar{
+      width:70px;
+      background:#184f1b;
+      border-radius:10px 10px 0 0;
+    }
+    .bar.light{background:#80b07f}
+    .barLabel{font-weight:950;color:#184f1b}
+
+    /* tables */
+    .tableCard{
+      width:min(980px,100%);
+      padding:18px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(5,46,34,.12);
+      box-shadow:0 10px 18px rgba(2,44,31,.10);
+    }
+    .tableTop{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .tableTitle{
+      font-size:34px;
+      font-weight:950;
+      color:#184f1b;
+      margin:0;
+    }
+    .searchWrap{
+      display:flex;align-items:center;gap:10px;
+    }
+    .search{
+      width:340px;
+      background:#fff;
+      border:1px solid rgba(5,46,34,.22);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+      font-weight:900;
+    }
+    .miniBtn{
+      border:none;cursor:pointer;
+      background:#184f1b;color:#fff;
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:950;
+    }
+    .miniBtn.outline{
+      background:#fff;color:#184f1b;
+      border:1px solid rgba(5,46,34,.22);
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(5,46,34,.22);
+      background:#dcfce7;
+    }
+    thead th{
+      background:#4f8a4f;
+      color:#fff;
+      font-size:13px;
+      padding:14px 10px;
+      text-align:center;
+      font-weight:950;
+      border-right:1px solid rgba(5,46,34,.25);
+    }
+    thead th:last-child{border-right:none}
+    tbody td{
+      padding:14px 10px;
+      font-weight:900;
+      color:#184f1b;
+      border-right:1px solid rgba(5,46,34,.25);
+      border-top:1px solid rgba(5,46,34,.25);
+      text-align:center;
+      background:#dcfce7;
+    }
+    tbody td:last-child{border-right:none}
+
+    /* dropdown filter pill */
+    .drop{
+      position:relative;
+      min-width:380px;
+    }
+    .dropBtn{
+      width:100%;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:12px 14px;border-radius:14px;
+      border:none;cursor:pointer;
+      background:#184f1b;color:#fff;
+      font-weight:950;
+    }
+    .dropMenu{
+      display:none;
+      position:absolute;
+      left:0; top:54px;
+      width:100%;
+      background:#dcfce7;
+      border:1px solid rgba(5,46,34,.18);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 18px 22px rgba(2,44,31,.10);
+      z-index:8;
+    }
+    .dropMenu.show{display:block}
+    .dropMenu button{
+      width:100%;
+      border:none;cursor:pointer;
+      padding:12px 14px;
+      background:transparent;
+      text-align:left;
+      font-weight:950;
+      color:#184f1b;
+      border-top:1px solid rgba(5,46,34,.18);
+    }
+    .dropMenu button:first-child{border-top:none}
+    .dropMenu button:hover{background:rgba(22,163,74,.10)}
+
+    /* Modal */
+    .overlay{
+      display:none;
+      position:fixed;inset:0;
+      background:rgba(5,46,34,.35);
+      z-index:50;
+      align-items:center;justify-content:center;
+      padding:16px;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:min(900px,100%);
+      background:#dcfce7;
+      border-radius:22px;
+      border:1px solid rgba(5,46,34,.2);
+      box-shadow:0 18px 40px rgba(2,44,31,.18);
+      overflow:hidden;
+    }
+    .modalHead{
+      background:#c9f1d1;
+      padding:14px 16px;
+      display:flex;align-items:center;justify-content:space-between;
+      font-weight:950;color:#184f1b;
+    }
+    .x{
+      width:40px;height:40px;border-radius:14px;
+      border:1px solid rgba(5,46,34,.18);
+      background:#fff;cursor:pointer;font-weight:950;
+    }
+    .modalBody{padding:16px}
+    .modalBody img{
+      width:100%;
+      max-height:440px;
+      object-fit:cover;
+      border-radius:18px;
+      border:1px solid rgba(5,46,34,.18);
+      background:#fff;
+    }
+
+    .formGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .field label{font-size:12px;font-weight:950;color:#184f1b}
+    .field input, .field select, .field textarea{
+      width:100%;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(5,46,34,.22);
+      outline:none;
+      font-weight:900;
+      background:#fff;
+      color:#184f1b;
+    }
+    .field textarea{min-height:90px;resize:vertical}
+    .formActions{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+
+    /* sections */
+    section{display:none}
+    section.active{display:block}
+
+    @media(max-width:980px){
+      .app{grid-template-columns: 1fr}
+      .side{position:relative;height:auto}
+      .logoutWrap{position:relative;left:0;right:0;bottom:0;margin-top:16px}
+      .monthWrap{width:100%;margin-left:0}
+      .monthBtn{width:100%}
+      .monthPanel{position:relative;width:100%}
+      .formGrid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="brand">
+        <img src="../../asset/img/Logo Bank Sampah.png" alt="Logo">
+        <b>SIMBASA-CPS</b>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="nav">
+        <button class="navbtn active" data-page="pDashboard">📊 Dashboard</button>
+        <button class="navbtn" data-page="pTransaksi">🔁 Transaksi Sampah</button>
+        <button class="navbtn" data-page="pInformasi">ℹ️ Kelola Informasi</button>
+        <button class="navbtn" data-page="pEdukasi">🎬 Kelola Edukasi</button>
+        <button class="navbtn" data-page="pNasabah">👥 Data Nasabah</button>
+        <button class="navbtn" data-page="pAkses">🔐 Data Akses</button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="logoutWrap">
+        <button id="btnLogout" class="logout">Keluar ⎋</button>
+        <div class="copy">Hak Cipta © 2025 SIMBASA-CPS</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topnav">
+          <a href="../../index.html">Beranda</a>
+          <a href="../../layanan/index.html">Layanan</a>
+          <a href="../../edukasi/index.html">Edukasi</a>
+          <a href="../../informasi/index.html">Informasi</a>
+          <a href="../../tentangkami/index.html">Tentang Kami</a>
+        </div>
+
+        <div class="topright">
+          <div class="bell">🔔</div>
+          <div class="profile">
+            <div class="avatar"><img src="https://i.pravatar.cc/120?img=32" alt="user"></div>
+            <div class="ptext">
+              <b id="profileName">Pengurus</b>
+              <small>Admin</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crumb"><b id="crumbA">Beranda</b> / <span id="crumbB">Dashboard</span></div>
+      <div class="h1" id="pageTitle">Dashboard</div>
+
+      <div class="content">
+
+        <!-- ================= DASHBOARD ================= -->
+        <section id="pDashboard" class="active">
+          <div class="row">
+            <div class="statDark">
+              <div class="t">🗑️ Total Sampah per-Bulan</div>
+              <div class="v" id="statSampah">150.36 Kg</div>
+            </div>
+
+            <div class="card statLight">
+              <div class="t">👥 Total Nasabah</div>
+              <div class="v" id="statNasabah">113</div>
+            </div>
+
+            <div class="card unitBox" id="unitBox" style="display:none">
+              <h3>Jumlah Nasabah per-Unit</h3>
+              <div class="unitLine"><span>Rosella:</span><span id="uRos">60</span></div>
+              <div class="unitLine"><span>Prima Asri:</span><span id="uPri">53</span></div>
+            </div>
+
+            <div class="monthWrap" style="position:relative;">
+              <button class="monthBtn" id="btnMonth">
+                <span>📅 <span id="monthLabel">Desember 2025</span></span>
+                <span>▾</span>
+              </button>
+              <div class="monthPanel" id="monthPanel">
+                <div class="head">
+                  <button class="miniBtn outline" id="yPrev">‹</button>
+                  <div id="yearLabel">2025</div>
+                  <button class="miniBtn outline" id="yNext">›</button>
+                </div>
+                <div class="months" id="monthsGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div class="card chartCard">
+              <div class="chartTitle">Tren Pilah Sampah Nasabah per-Unit (Bulan)</div>
+              <div class="chart">
+                <div class="barWrap">
+                  <div class="bar" id="barRos" style="height:140px"></div>
+                  <div class="barLabel">Rosella</div>
+                  <div class="barLabel" id="barRosVal">45</div>
+                </div>
+                <div class="barWrap">
+                  <div class="bar light" id="barPri" style="height:95px"></div>
+                  <div class="barLabel">Prima Asri</div>
+                  <div class="barLabel" id="barPriVal">30</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TRANSAKSI ================= -->
+        <section id="pTransaksi">
+          <div class="row" style="justify-content:space-between;align-items:center;">
+            <div class="tableTitle" style="margin:0;"></div>
+
+            <div class="row" style="gap:10px;">
+              <button class="miniBtn" id="btnTambahTransaksi">+ Tambah</button>
+              <input class="search" id="qTransaksi" placeholder="Cari">
+              <button class="miniBtn outline" id="btnResetTransaksi">Tampilkan Semua</button>
+            </div>
+          </div>
+
+          <div class="tableCard" style="margin-top:14px;">
+            <div class="tableTop">
+              <h2 style="margin:0;font-size:30px;color:#184f1b;font-weight:950">Hasil Transaksi Sampah Nasabah</h2>
+              <div class="row" style="gap:10px;">
+                <button class="miniBtn">Halaman</button>
+                <button class="miniBtn outline">1 ▶</button>
+                <button class="miniBtn">Tampilkan Semua</button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama Nasabah</th>
+                  <th>Nama Bank Sampah</th>
+                  <th>Total Penyetoran (Kg)</th>
+                  <th>Jenis Sampah</th>
+                  <th>Bukti</th>
+                </tr>
+              </thead>
+              <tbody id="tbTransaksi"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= KELOLA INFORMASI ================= -->
+        <section id="pInformasi">
+          <div class="tableTitle" style="margin:0;"></div>
+
+          <div class="card" style="margin-top:14px;background:#7fb07f;color:#fff;border:none;border-radius:22px;padding:18px;">
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <div style="font-weight:950;font-size:18px;background:#fff;color:#184f1b;padding:10px 14px;border-radius:14px;border:2px dotted rgba(5,46,34,.25)">
+                Jadwal Penimbangan Sampah
+              </div>
+
+              <div class="monthWrap" style="position:relative;margin-left:0;">
+                <button class="monthBtn" id="btnMonth2">
+                  <span>📅 <span id="monthLabel2">Januari 2026</span></span>
+                  <span>▾</span>
+                </button>
+                <div class="monthPanel" id="monthPanel2">
+                  <div class="head">
+                    <button class="miniBtn outline" id="yPrev2">‹</button>
+                    <div id="yearLabel2">2026</div>
+                    <button class="miniBtn outline" id="yNext2">›</button>
+                  </div>
+                  <div class="months" id="monthsGrid2"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:grid;grid-template-columns: 220px 1fr 1fr;gap:14px;">
+              <div class="card" style="border-radius:18px;text-align:center;border:2px dotted rgba(5,46,34,.25)">
+                <div style="font-size:34px;font-weight:950;color:#184f1b" id="jHari">19</div>
+                <div style="font-weight:950;color:#184f1b">Hari lagi!</div>
+              </div>
+
+              <div class="card" style="border-radius:18px;border:2px dotted rgba(5,46,34,.25)">
+                <div style="display:flex;gap:10px;align-items:center;font-weight:950;color:#184f1b">📅 Tanggal & Waktu</div>
+                <div style="display:flex;gap:12px;align-items:end;margin-top:10px">
+                  <div style="font-size:34px;font-weight:950;color:#184f1b" id="jTgl">20</div>
+                  <div style="font-weight:950;color:#184f1b" id="jBulan">Januari 2026</div>
+                  <div style="margin-left:auto;font-weight:950;color:#184f1b" id="jJam">08.00-11.30</div>
+                </div>
+              </div>
+
+              <div class="card" style="border-radius:18px;border:2px dotted rgba(5,46,34,.25)">
+                <div style="display:flex;gap:10px;align-items:center;font-weight:950;color:#184f1b">🏠 Lokasi</div>
+                <div style="margin-top:10px;font-weight:950;color:#184f1b" id="jLokName">Bank Sampah Rosella</div>
+                <div style="margin-top:6px;font-size:12px;line-height:1.4;color:#184f1b;font-weight:900" id="jLokAddr">
+                  Perumahan Citra Prima Serpong 2 Blok HH 3, RT 003/RW 006, Kelurahan Muncul, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content:flex-end;margin-top:14px">
+              <button class="miniBtn" id="btnTambahJadwal">+ Tambah Jadwal</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= KELOLA EDUKASI ================= -->
+        <section id="pEdukasi">
+          <div class="row" style="justify-content:space-between;align-items:center;">
+            <div class="tableTitle" style="margin:0;"></div>
+            <button class="miniBtn" id="btnTambahEdukasi">+ Tambah Video</button>
+          </div>
+
+          <div class="row" style="margin-top:14px;gap:14px;flex-wrap:wrap">
+            <div class="card" style="width:min(420px,100%);border-radius:22px;background:#dcfce7">
+              <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(5,46,34,.18);background:#fff">
+                <img src="https://img.youtube.com/vi/qznp421C-Oo/hqdefault.jpg" alt="thumb" style="width:100%;display:block">
+              </div>
+              <div style="margin-top:10px;font-weight:950;color:#184f1b;font-size:18px">Mengapa Pemilahan Sampah Itu Penting?</div>
+              <div style="margin-top:6px;font-weight:900;color:rgba(5,46,34,.7);font-size:12px">Bank Sampah CPS • 2025</div>
+              <div class="row" style="margin-top:12px;justify-content:flex-end">
+                <button class="miniBtn outline">Hapus</button>
+              </div>
+            </div>
+
+            <div class="card" style="width:min(420px,100%);border-radius:22px;background:#dcfce7">
+              <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(5,46,34,.18);background:#fff">
+                <img src="https://img.youtube.com/vi/PVJrRLZi9tw/hqdefault.jpg" alt="thumb" style="width:100%;display:block">
+              </div>
+              <div style="margin-top:10px;font-weight:950;color:#184f1b;font-size:18px">Cara Memilah Sampah yang Benar!</div>
+              <div style="margin-top:6px;font-weight:900;color:rgba(5,46,34,.7);font-size:12px">Bank Sampah CPS • 2025</div>
+              <div class="row" style="margin-top:12px;justify-content:flex-end">
+                <button class="miniBtn outline">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= DATA NASABAH ================= -->
+        <section id="pNasabah">
+          <div class="row" style="justify-content:space-between;align-items:center;">
+            <div class="tableTitle" style="margin:0;"></div>
+            <div class="row" style="gap:10px;">
+              <div class="drop" id="dropUnit2">
+                <button class="dropBtn" id="dropBtn2">♻️ Semua <span>▾</span></button>
+                <div class="dropMenu" id="dropMenu2">
+                  <button data-unit="Semua">Semua</button>
+                  <button data-unit="Bank Sampah Rosella">Bank Sampah Rosella</button>
+                  <button data-unit="Bank Sampah Prima Asri">Bank Sampah Prima Asri</button>
+                </div>
+              </div>
+              <input class="search" id="qNasabah" placeholder="Cari">
+            </div>
+          </div>
+
+          <div class="tableCard" style="margin-top:14px;">
+            <div class="tableTop">
+              <h2 style="margin:0;font-size:30px;color:#184f1b;font-weight:950">Hasil Transaksi Sampah Nasabah</h2>
+              <div class="row" style="gap:10px;">
+                <button class="miniBtn">Halaman</button>
+                <button class="miniBtn outline">1 ▶</button>
+                <button class="miniBtn">Tampilkan Semua</button>
+              </div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Nasabah</th>
+                  <th>Alamat</th>
+                  <th>Nama Bank Sampah</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbNasabah"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================= DATA AKSES ================= -->
+        <section id="pAkses">
+          <div class="row" style="justify-content:space-between;align-items:center;">
+            <div class="tableTitle" style="margin:0;"></div>
+            <button class="miniBtn" id="btnTambahAkses">+ Tambah Akses</button>
+          </div>
+
+          <div class="tableCard" style="margin-top:14px;">
+            <div class="tableTop">
+              <h2 style="margin:0;font-size:30px;color:#184f1b;font-weight:950">Daftar Akun Pengurus / DLH</h2>
+              <button class="miniBtn outline" id="btnReloadAkses">Refresh</button>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbAkses"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: BUKTI -->
+  <div class="overlay" id="ovBukti">
+    <div class="modal">
+      <div class="modalHead">
+        <div>Lihat Bukti</div>
+        <button class="x" data-close="ovBukti">✕</button>
+      </div>
+      <div class="modalBody">
+        <img id="imgBukti" src="" alt="bukti">
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH TRANSAKSI -->
+  <div class="overlay" id="ovTambahTransaksi">
+    <div class="modal">
+      <div class="modalHead">
+        <div>Tambah Transaksi</div>
+        <button class="x" data-close="ovTambahTransaksi">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="formGrid">
+          <div class="field">
+            <label>Nama Bank Sampah</label>
+            <select id="txUnit">
+              <option>Bank Sampah Rosella</option>
+              <option>Bank Sampah Prima Asri</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nama Nasabah</label>
+            <input id="txNama" placeholder="Contoh: Nurma Irawati">
+          </div>
+
+          <div class="field">
+            <label>Tanggal</label>
+            <input id="txTanggal" type="date">
+          </div>
+          <div class="field">
+            <label>Total Penyetoran (Kg)</label>
+            <input id="txKg" type="number" step="0.1" placeholder="contoh: 5.1">
+          </div>
+
+          <div class="field">
+            <label>Jenis Sampah</label>
+            <input id="txJenis" placeholder="contoh: Plastik, Kertas">
+          </div>
+          <div class="field">
+            <label>URL Bukti (gambar)</label>
+            <input id="txBukti" placeholder="contoh: https://...jpg">
+          </div>
+        </div>
+
+        <div class="formActions">
+          <button class="miniBtn outline" data-close="ovTambahTransaksi">Batal</button>
+          <button class="miniBtn" id="btnSimpanTransaksi">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AMBIL TABUNGAN -->
+  <div class="overlay" id="ovAmbil">
+    <div class="modal">
+      <div class="modalHead">
+        <div>Ambil Tabungan</div>
+        <button class="x" data-close="ovAmbil">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="formGrid">
+          <div class="field">
+            <label>Nama Nasabah</label>
+            <input id="ambilNama" readonly>
+          </div>
+          <div class="field">
+            <label>Jumlah Ambil (Rp)</label>
+            <input id="ambilJumlah" type="number" placeholder="contoh: 20000">
+          </div>
+          <div class="field" style="grid-column:1/-1;">
+            <label>Keterangan</label>
+            <textarea id="ambilKet" placeholder="contoh: ambil tabungan untuk kebutuhan..."></textarea>
+          </div>
+        </div>
+
+        <div class="formActions">
+          <button class="miniBtn outline" data-close="ovAmbil">Batal</button>
+          <button class="miniBtn" id="btnKonfirmasiAmbil">Konfirmasi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH AKSES -->
+  <div class="overlay" id="ovTambahAkses">
+    <div class="modal">
+      <div class="modalHead">
+        <div>Tambah Akses</div>
+        <button class="x" data-close="ovTambahAkses">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="formGrid">
+          <div class="field">
+            <label>Nama</label>
+            <input id="axNama" placeholder="Nama lengkap">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input id="axEmail" type="email" placeholder="contoh: admin@cps.id">
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input id="axPass" type="text" placeholder="contoh: admin123">
+          </div>
+          <div class="field">
+            <label>Role</label>
+            <select id="axRole">
+              <option value="pengurus">pengurus</option>
+              <option value="dlh">dlh</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formActions">
+          <button class="miniBtn outline" data-close="ovTambahAkses">Batal</button>
+          <button class="miniBtn" id="btnSimpanAkses">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== SESSION / ROLE GUARD =====
+    function getSession(){
+      const a = localStorage.getItem('simbasa_session');
+      const b = sessionStorage.getItem('simbasa_session_temp');
+      try { return JSON.parse(a || b || 'null'); } catch(e){ return null; }
+    }
+    function logoutSIMBASA(){
+      localStorage.removeItem("simbasa_session");
+      sessionStorage.removeItem("simbasa_session_temp");
+      localStorage.removeItem("simbasa_role");
+      location.href = "../../role/index.html";
+    }
+
+    const session = getSession();
+    const role = (localStorage.getItem("simbasa_role") || "").toLowerCase();
+    if(!session || role !== "pengurus"){
+      location.href = "../../role/index.html";
+    }
+
+    // ===== USERS STORAGE =====
+    function loadUsers(){
+      try { return JSON.parse(localStorage.getItem('simbasa_users') || '[]'); }
+      catch(e){ return []; }
+    }
+    function saveUsers(users){
+      localStorage.setItem('simbasa_users', JSON.stringify(users));
+    }
+
+    // ===== NAV ROUTER =====
+    const pages = {
+      pDashboard: {title:"Dashboard", crumb:"Dashboard"},
+      pTransaksi: {title:"Transaksi Sampah", crumb:"Transaksi Sampah"},
+      pInformasi: {title:"Kelola Informasi", crumb:"Kelola Informasi"},
+      pEdukasi: {title:"Kelola Edukasi", crumb:"Kelola Edukasi"},
+      pNasabah: {title:"Data Nasabah", crumb:"Data Nasabah"},
+      pAkses: {title:"Data Akses", crumb:"Data Akses"},
+    };
+
+    function openPage(id){
+      document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+      document.querySelector(`.navbtn[data-page="${id}"]`).classList.add("active");
+
+      document.getElementById("pageTitle").textContent = pages[id].title;
+      document.getElementById("crumbB").textContent = pages[id].crumb;
+    }
+
+    document.querySelectorAll(".navbtn").forEach(b=>{
+      b.addEventListener("click", ()=>openPage(b.dataset.page));
+    });
+
+    // ===== LOGOUT =====
+    document.getElementById("btnLogout").addEventListener("click", logoutSIMBASA);
+
+    // ===== MONTH PICKER (reuse) =====
+    const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+    function setupMonthPicker(btnId, panelId, yearLabelId, gridId, prevId, nextId, labelSpanId){
+      let year = parseInt(document.getElementById(yearLabelId).textContent || "2025", 10);
+      const btn = document.getElementById(btnId);
+      const panel = document.getElementById(panelId);
+      const yearLabel = document.getElementById(yearLabelId);
+      const grid = document.getElementById(gridId);
+      const prev = document.getElementById(prevId);
+      const next = document.getElementById(nextId);
+      const labelSpan = document.getElementById(labelSpanId);
+
+      function render(){
+        yearLabel.textContent = year;
+        grid.innerHTML = "";
+        MONTHS.forEach((m,i)=>{
+          const x = document.createElement("button");
+          x.className = "mBtn" + (i===11 ? " light" : "");
+          x.textContent = m;
+          x.addEventListener("click", ()=>{
+            labelSpan.textContent = m + " " + year;
+            panel.classList.remove("show");
+          });
+          grid.appendChild(x);
+        });
+      }
+
+      btn.addEventListener("click", ()=>{
+        panel.classList.toggle("show");
+      });
+
+      prev.addEventListener("click", ()=>{ year--; render(); });
+      next.addEventListener("click", ()=>{ year++; render(); });
+
+      // click outside close
+      document.addEventListener("click", (e)=>{
+        if(!panel.contains(e.target) && !btn.contains(e.target)){
+          panel.classList.remove("show");
+        }
+      });
+
+      render();
+    }
+
+    setupMonthPicker("btnMonth","monthPanel","yearLabel","monthsGrid","yPrev","yNext","monthLabel");
+    setupMonthPicker("btnMonth2","monthPanel2","yearLabel2","monthsGrid2","yPrev2","yNext2","monthLabel2");
+
+    // ===== DATA DUMMY =====
+    let transaksi = [
+      {tgl:"20/12/2025", nama:"Wardah MJ", unit:"Bank Sampah Rosella", kg:4, jenis:"Plastik", bukti:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"},
+      {tgl:"20/12/2025", nama:"Nurma Irawati", unit:"Bank Sampah Rosella", kg:5.1, jenis:"Plastik, Kertas", bukti:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"},
+      {tgl:"20/12/2025", nama:"Bunga Santika", unit:"Bank Sampah Prima Asri", kg:7, jenis:"Plastik, Karet", bukti:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"},
+      {tgl:"20/12/2025", nama:"Irma Kusuma", unit:"Bank Sampah Prima Asri", kg:6.5, jenis:"Logam", bukti:"https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop"},
+    ];
+
+    let nasabah = [
+      {nama:"Wardah MJ", alamat:"Jl. Ambarawa CPS 2 Blok HH 2, No.8", unit:"Bank Sampah Rosella"},
+      {nama:"Nurma Irawati", alamat:"Jl. Semarang CPS 2 Blok II 1, No.2", unit:"Bank Sampah Rosella"},
+      {nama:"Bunga Santika", alamat:"Jl. Ambarawa CPS 2 Blok HH 3, No.20", unit:"Bank Sampah Prima Asri"},
+      {nama:"Irma Kusuma", alamat:"Data belum dilengkapi", unit:"Bank Sampah Prima Asri"},
+    ];
+
+    // ===== RENDER TRANSAKSI =====
+    function renderTransaksi(list){
+      const tb = document.getElementById("tbTransaksi");
+      tb.innerHTML = "";
+      list.forEach((r,idx)=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.tgl}</td>
+          <td>${r.nama}</td>
+          <td>${r.unit}</td>
+          <td>${r.kg} Kg</td>
+          <td>${r.jenis}</td>
+          <td><button class="miniBtn outline" data-bukti="${encodeURIComponent(r.bukti)}">Klik di sini!</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      tb.querySelectorAll("[data-bukti]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const url = decodeURIComponent(btn.getAttribute("data-bukti"));
+          document.getElementById("imgBukti").src = url;
+          openModal("ovBukti");
+        });
+      });
+    }
+
+    // ===== RENDER NASABAH =====
+    function renderNasabah(list){
+      const tb = document.getElementById("tbNasabah");
+      tb.innerHTML = "";
+      list.forEach(r=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.nama}</td>
+          <td>${r.alamat}</td>
+          <td>${r.unit}</td>
+          <td><button class="miniBtn" data-ambil="${r.nama}">Ambil Tabungan</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      tb.querySelectorAll("[data-ambil]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          document.getElementById("ambilNama").value = btn.getAttribute("data-ambil");
+          document.getElementById("ambilJumlah").value = "";
+          document.getElementById("ambilKet").value = "";
+          openModal("ovAmbil");
+        });
+      });
+    }
+
+    renderTransaksi(transaksi);
+    renderNasabah(nasabah);
+
+    // ===== FILTER SEARCH =====
+    document.getElementById("qTransaksi").addEventListener("input", (e)=>{
+      const q = e.target.value.toLowerCase();
+      const f = transaksi.filter(x =>
+        (x.nama+x.unit+x.jenis+x.tgl).toLowerCase().includes(q)
+      );
+      renderTransaksi(f);
+    });
+    document.getElementById("btnResetTransaksi").addEventListener("click", ()=>{
+      document.getElementById("qTransaksi").value = "";
+      renderTransaksi(transaksi);
+    });
+
+    document.getElementById("qNasabah").addEventListener("input", (e)=>{
+      const q = e.target.value.toLowerCase();
+      const f = nasabah.filter(x =>
+        (x.nama+x.alamat+x.unit).toLowerCase().includes(q)
+      );
+      renderNasabah(f);
+    });
+
+    // ===== DROPDOWN UNIT (DATA NASABAH) =====
+    const dropBtn2 = document.getElementById("dropBtn2");
+    const dropMenu2 = document.getElementById("dropMenu2");
+    dropBtn2.addEventListener("click", ()=> dropMenu2.classList.toggle("show"));
+    dropMenu2.querySelectorAll("button").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        const unit = b.dataset.unit;
+        dropBtn2.innerHTML = `♻️ ${unit} <span>▾</span>`;
+        dropMenu2.classList.remove("show");
+
+        if(unit === "Semua") renderNasabah(nasabah);
+        else renderNasabah(nasabah.filter(n => n.unit === unit));
+      });
+    });
+    document.addEventListener("click", (e)=>{
+      if(!dropMenu2.contains(e.target) && !dropBtn2.contains(e.target)){
+        dropMenu2.classList.remove("show");
+      }
+    });
+
+    // ===== MODAL OPEN/CLOSE =====
+    function openModal(id){ document.getElementById(id).classList.add("show"); }
+    function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+
+    document.querySelectorAll("[data-close]").forEach(x=>{
+      x.addEventListener("click", ()=> closeModal(x.getAttribute("data-close")));
+    });
+    document.querySelectorAll(".overlay").forEach(ov=>{
+      ov.addEventListener("click", (e)=>{
+        if(e.target === ov) ov.classList.remove("show");
+      });
+    });
+
+    // ===== TAMBAH TRANSAKSI (PROTOTYPE) =====
+    document.getElementById("btnTambahTransaksi").addEventListener("click", ()=>{
+      openModal("ovTambahTransaksi");
+    });
+
+    document.getElementById("btnSimpanTransaksi").addEventListener("click", ()=>{
+      const unit = document.getElementById("txUnit").value;
+      const nama = document.getElementById("txNama").value.trim() || "Nasabah Baru";
+      const tglRaw = document.getElementById("txTanggal").value;
+      const tgl = tglRaw ? new Date(tglRaw).toLocaleDateString("id-ID") : "20/12/2025";
+      const kg = parseFloat(document.getElementById("txKg").value || "0");
+      const jenis = document.getElementById("txJenis").value.trim() || "-";
+      const bukti = document.getElementById("txBukti").value.trim() ||
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop";
+
+      transaksi.unshift({tgl, nama, unit, kg, jenis, bukti});
+      renderTransaksi(transaksi);
+      closeModal("ovTambahTransaksi");
+      alert("Transaksi berhasil ditambahkan (prototype).");
+    });
+
+    // ===== AMBIL TABUNGAN (PROTOTYPE) =====
+    document.getElementById("btnKonfirmasiAmbil").addEventListener("click", ()=>{
+      const nama = document.getElementById("ambilNama").value;
+      const jml = document.getElementById("ambilJumlah").value;
+      closeModal("ovAmbil");
+      alert(`Berhasil: ${nama} ambil tabungan Rp${jml || 0} (prototype).`);
+    });
+
+    // ===== DATA AKSES (AKUN) =====
+    function seedAdmins(){
+      const users = loadUsers();
+      const ensure = (email, pass, name, role) => {
+        const ok = users.some(u => (u.email||'').toLowerCase() === email.toLowerCase());
+        if(!ok) users.push({ name, phone:"-", house:"-", email, pass, role });
+      };
+      ensure("pengurus@cps.id","admin123","Pengurus Admin","pengurus");
+      ensure("dlh@cps.id","admin123","DLH Regulator","dlh");
+      saveUsers(users);
+    }
+    seedAdmins();
+
+    function renderAkses(){
+      const tb = document.getElementById("tbAkses");
+      tb.innerHTML = "";
+      const users = loadUsers()
+        .filter(u => ["pengurus","dlh"].includes((u.role||"").toLowerCase()));
+
+      users.forEach((u, idx)=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${u.name || "-"}</td>
+          <td>${u.email || "-"}</td>
+          <td>${(u.role||"-").toLowerCase()}</td>
+          <td><button class="miniBtn outline" data-del="${encodeURIComponent(u.email||'')}">Hapus</button></td>
+        `;
+        tb.appendChild(tr);
+      });
+
+      tb.querySelectorAll("[data-del]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const email = decodeURIComponent(btn.getAttribute("data-del"));
+          if(!confirm("Hapus akun " + email + " ?")) return;
+
+          let usersAll = loadUsers();
+          usersAll = usersAll.filter(x => (x.email||"").toLowerCase() !== email.toLowerCase());
+          saveUsers(usersAll);
+          renderAkses();
+        });
+      });
+    }
+
+    renderAkses();
+    document.getElementById("btnReloadAkses").addEventListener("click", renderAkses);
+
+    document.getElementById("btnTambahAkses").addEventListener("click", ()=>{
+      document.getElementById("axNama").value = "";
+      document.getElementById("axEmail").value = "";
+      document.getElementById("axPass").value = "admin123";
+      document.getElementById("axRole").value = "pengurus";
+      openModal("ovTambahAkses");
+    });
+
+    document.getElementById("btnSimpanAkses").addEventListener("click", ()=>{
+      const name = document.getElementById("axNama").value.trim() || "Admin";
+      const email = document.getElementById("axEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("axPass").value.trim();
+      const role = document.getElementById("axRole").value;
+
+      if(!email || !pass) return alert("Email & password wajib diisi.");
+
+      const users = loadUsers();
+      if(users.some(u => (u.email||"").toLowerCase() === email)) return alert("Email sudah ada.");
+
+      users.push({ name, phone:"-", house:"-", email, pass, role });
+      saveUsers(users);
+
+      closeModal("ovTambahAkses");
+      renderAkses();
+      alert("Akses berhasil ditambahkan.");
+    });
+
+    // dummy handler tambah jadwal / edukasi
+    document.getElementById("btnTambahJadwal").addEventListener("click", ()=>{
+      alert("Nanti kita buat form tambah jadwal (prototype).");
+    });
+    document.getElementById("btnTambahEdukasi").addEventListener("click", ()=>{
+      alert("Nanti kita buat form tambah edukasi (prototype).");
+    });
+
+    // Toggle unitBox (buat match variasi desain part 1/2)
+    // kalau kamu mau selalu tampil, ganti jadi: document.getElementById("unitBox").style.display="block";
+    document.getElementById("unitBox").style.display = "block";
+  </script>
+</body>
+</html>

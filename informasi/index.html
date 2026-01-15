@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Informasi Bank Sampah - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --muted:#14532d;
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--g-950);
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .container{max-width:1100px;margin:0 auto;padding:18px 14px 34px}
+
+    /* Navbar */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{
+      width:42px;height:42px;object-fit:contain;border-radius:14px;background:#fff;
+      border:1px solid var(--line);padding:6px;
+    }
+    .brand b{font-size:12px;letter-spacing:.6px}
+
+    .navmid{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      padding:6px;
+      border-radius:var(--pill);
+    }
+    .navmid a{
+      padding:10px 14px;border-radius:var(--pill);
+      font-size:12px;font-weight:900;color:var(--g-950);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .navmid a:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .navmid a.active{background:var(--soft3);border:1px solid var(--line)}
+
+    .navright a{
+      padding:10px 14px;border-radius:var(--pill);
+      background:var(--g-600);
+      color:#fff;font-size:12px;font-weight:950;
+      border:1px solid transparent;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+
+    /* Title strip */
+    .heroStrip{
+      margin-top:14px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft2),#ffffff);
+      padding:34px 18px;
+      text-align:center;
+    }
+    .heroStrip h1{
+      margin:0;
+      font-size:44px;
+      font-weight:950;
+      color:var(--g-950);
+      letter-spacing:.3px;
+    }
+
+    .sub{
+      margin:18px auto 0;
+      max-width:820px;
+      text-align:center;
+      font-size:14px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    /* Table wrapper (kotak besar seperti gambar) */
+    .tableWrap{
+      margin:22px auto 0;
+      max-width:900px;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:var(--soft);
+      box-shadow:0 10px 22px rgba(2,44,31,.10);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:var(--soft);
+    }
+    thead th{
+      background:var(--soft3);
+      color:var(--g-950);
+      font-size:14px;
+      font-weight:950;
+      padding:14px 12px;
+      text-align:center;
+      border-bottom:1px solid var(--line);
+    }
+    td{
+      padding:12px 12px;
+      font-size:13px;
+      color:var(--g-900);
+      border-top:1px solid var(--line);
+      border-right:1px solid var(--line);
+      vertical-align:top;
+      background:rgba(220,252,231,.55);
+    }
+    td:last-child{border-right:none}
+    tbody tr:first-child td{border-top:none}
+
+    /* kolom */
+    .colJenis{width:28%; font-weight:950; color:var(--g-950); background:rgba(187,247,208,.70)}
+    .colDetail{width:42%}
+    .colHarga{width:30%; text-align:right; font-weight:950; color:var(--g-950); padding-right:18px}
+
+    /* CTA bawah */
+    .ctaText{
+      margin:22px auto 0;
+      text-align:center;
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:820px;
+    }
+    .ctaBtnWrap{margin-top:14px;text-align:center}
+    .ctaBtn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--g-600);
+      color:#fff;
+      font-weight:950;
+      font-size:13px;
+      cursor:pointer;
+      box-shadow:0 10px 18px rgba(2,44,31,.12);
+      transition:transform .18s ease, filter .18s ease;
+    }
+    .ctaBtn:hover{transform:translateY(-2px);filter:saturate(1.08)}
+
+    footer{
+      margin-top:26px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+      padding:18px 10px;
+      border-radius:var(--r22);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#fff);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .heroStrip h1{font-size:36px}
+      .tableWrap{max-width:100%}
+      thead th{font-size:13px}
+      td{font-size:12px}
+    }
+    @media (max-width: 600px){
+      .navmid{display:none}
+      .heroStrip{padding:26px 14px}
+      .heroStrip h1{font-size:32px}
+
+      /* mobile table: tetap tabel, tapi padding kecil */
+      td{padding:10px 10px}
+      .colHarga{padding-right:12px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <div class="nav">
+      <div class="brand">
+        <img src="../asset/img/Logo Bank Sampah.png" alt="Logo">
+        <b>SIMBASA-CPS</b>
+      </div>
+
+      <div class="navmid">
+        <a href="../index.html#beranda">Beranda</a>
+        <a href="../layanan/index.html">Layanan</a>
+        <a href="../edukasi/index.html">Edukasi</a>
+        <a class="active" href="index.html">Informasi</a>
+        <a href="../index.html#tentang">Tentang Kami</a>
+      </div>
+
+      <div class="navright">
+        <a id="authBtn" href="../auth/index.html?mode=login">Masuk/Daftar</a>
+      </div>
+    </div>
+
+    <!-- TITLE -->
+    <div class="heroStrip">
+      <h1>Informasi Bank Sampah</h1>
+    </div>
+
+    <div class="sub">
+      Lihat informasi mengenai kegiatan bank sampah terkait daftar jenis sampah dan harga terbaru serta jadwal untuk memudahkan proses penyetoran.
+    </div>
+
+    <!-- TABLE -->
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Sampah</th>
+            <th>Detail Sampah</th>
+            <th>Harga (Kg)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Plastik -->
+          <tr>
+            <td class="colJenis" rowspan="5">Plastik</td>
+            <td class="colDetail">Botol Bekas Minuman</td>
+            <td class="colHarga">Rp1.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Peralatan Makan</td>
+            <td class="colHarga">Rp1.500</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Kemasan Sachet</td>
+            <td class="colHarga">Rp500</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Plastik Wrap</td>
+            <td class="colHarga">Rp500</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Styrofoam</td>
+            <td class="colHarga">Rp500</td>
+          </tr>
+
+          <!-- Kertas -->
+          <tr>
+            <td class="colJenis" rowspan="3">Kertas</td>
+            <td class="colDetail">Kertas Bekas (Koran, Buku)</td>
+            <td class="colHarga">Rp2.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Kardus</td>
+            <td class="colHarga">Rp2.500</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Karton</td>
+            <td class="colHarga">Rp1.500</td>
+          </tr>
+
+          <!-- Logam -->
+          <tr>
+            <td class="colJenis" rowspan="2">Logam</td>
+            <td class="colDetail">Kaleng Aluminium</td>
+            <td class="colHarga">Rp1.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Potongan Besi/Baja Ringan</td>
+            <td class="colHarga">Rp6.000</td>
+          </tr>
+
+          <!-- Elektronik -->
+          <tr>
+            <td class="colJenis" rowspan="3">Elektronik</td>
+            <td class="colDetail">TV Bekas</td>
+            <td class="colHarga">Rp20.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Handphone Bekas</td>
+            <td class="colHarga">Rp15.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Alat Elektronik Lainnya</td>
+            <td class="colHarga">Rp15.000</td>
+          </tr>
+
+          <!-- Karet -->
+          <tr>
+            <td class="colJenis" rowspan="2">Karet</td>
+            <td class="colDetail">Ban Bekas</td>
+            <td class="colHarga">Rp7.000</td>
+          </tr>
+          <tr>
+            <td class="colDetail">Produk Karet Daur Ulang</td>
+            <td class="colHarga">Rp2.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CTA -->
+    <div class="ctaText">
+      Bergabung menjadi nasabah untuk melihat jadwal kegiatan bank sampah
+    </div>
+    <div class="ctaBtnWrap">
+      <a class="ctaBtn" href="../auth/index.html?mode=register">
+        Gabung Sebagai Nasabah ↗
+      </a>
+    </div>
+
+    <footer>
+      Hak Cipta © 2025 Sistem Manajemen Bank Sampah - Citra Prima Serpong (SIMBASA-CPS).<br/>
+      Seluruh hak dilindungi.
+    </footer>
+
+  </div>
+
+  <script>
+    // Auth button behavior (kalau login -> logout)
+    function getSession(){
+      const s1 = localStorage.getItem('simbasa_session');
+      const s2 = sessionStorage.getItem('simbasa_session_temp');
+      try { return JSON.parse(s1 || s2 || 'null'); } catch(e){ return null; }
+    }
+    function clearSession(){
+      localStorage.removeItem('simbasa_session');
+      sessionStorage.removeItem('simbasa_session_temp');
+    }
+    const authBtn = document.getElementById('authBtn');
+    const sess = getSession();
+    if(sess && sess.email){
+      authBtn.textContent = 'Logout';
+      authBtn.href = '#';
+      authBtn.addEventListener('click', (e)=>{
+        e.preventDefault();
+        clearSession();
+        location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-600:#16a34a;
+
+      --bg:#f0fdf4;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --ink:#052e22;
+      --muted:#14532d;
+
+      --shadow:0 12px 28px rgba(2,44,31,.14);
+
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* Anim */
+    .fade{opacity:0;transform:translateY(12px);animation:fadeUp .7s ease forwards}
+    .d2{animation-delay:.08s}.d3{animation-delay:.16s}.d4{animation-delay:.24s}.d5{animation-delay:.32s}.d6{animation-delay:.40s}.d7{animation-delay:.48s}
+    @keyframes fadeUp{to{opacity:1;transform:none}}
+
+    .hover{transition:transform .18s ease, box-shadow .18s ease, filter .18s ease}
+    .hover:hover{transform:translateY(-3px);box-shadow:var(--shadow);filter:saturate(1.06)}
+
+    .container{max-width:1100px;margin:0 auto;padding:18px 14px 34px}
+
+    /* Navbar */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:10px 12px;border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#ffffff);
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{
+      width:42px;height:42px;object-fit:contain;border-radius:14px;background:#fff;
+      border:1px solid var(--line);padding:6px;
+    }
+    .brand .t1{font-weight:950;letter-spacing:.6px;font-size:12px;color:var(--g-950);line-height:1}
+    .brand .t2{font-size:10px;color:var(--muted);margin-top:4px;line-height:1}
+
+    .navlinks{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:var(--pill);
+      background:var(--soft2);
+      border:1px solid var(--line);
+      font-size:12px;font-weight:900;
+      color:var(--g-950);
+    }
+    .pill.primary{background:var(--g-600);color:#fff;border-color:transparent}
+
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#ffffff);
+      padding:36px;
+      position:relative;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute;inset:-140px auto auto -140px;
+      width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle, rgba(22,163,74,.22), rgba(22,163,74,0));
+      pointer-events:none;
+      filter:blur(2px);
+    }
+    .hero h1{margin:0;font-size:52px;line-height:1.05;font-weight:950;color:var(--g-950)}
+    .hero p{margin-top:14px;max-width:920px;font-size:15px;line-height:1.85;color:var(--muted)}
+    .hero .row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .tag{
+      background:var(--soft3);
+      border:1px solid var(--line);
+      padding:8px 12px;border-radius:var(--pill);
+      font-size:12px;font-weight:900;color:var(--g-900);
+    }
+
+    /* Section base */
+    .section{
+      margin-top:16px;
+      border-radius:var(--r28);
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,var(--soft),#ffffff);
+      padding:26px;
+    }
+    .section h2{margin:0;text-align:center;font-size:28px;font-weight:950;color:var(--g-950)}
+    .section .sub{
+      margin:8px auto 0;
+      max-width:760px;
+      text-align:center;
+      font-size:13px;
+      line-height:1.7;
+      color:var(--muted);
+    }
+
+    /* Layanan */
+    .cards{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+    .card{
+      flex:1;min-width:260px;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:16px;
+    }
+    .cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .card h3{margin:0;font-size:14px;font-weight:950;color:var(--g-950)}
+    .iconbox{
+      width:36px;height:36px;border-radius:14px;
+      background:var(--soft3);
+      border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      font-size:16px;
+    }
+    .card p{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+    .center{margin-top:16px;text-align:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fff;border:1px solid var(--line);
+      padding:10px 14px;border-radius:var(--pill);
+      font-size:12px;font-weight:950;color:var(--g-950);
+    }
+
+    /* Edukasi */
+    .vids{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+    .vidcard{
+      flex:1;min-width:260px;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:14px;
+    }
+    .vidcard video{
+      width:100%;height:190px;border-radius:var(--r14);
+      background:#052e22;object-fit:cover;
+      border:1px solid var(--line);
+    }
+    .vidcard .t{margin-top:10px;font-size:12px;font-weight:950;color:var(--g-950)}
+    .vidcard .d{margin-top:6px;font-size:12px;line-height:1.6;color:var(--muted)}
+
+    /* Informasi grid */
+    .grid3{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .grid2{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:720px;margin-left:auto;margin-right:auto}
+    .infocard{
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:14px;
+    }
+    .thumb{
+      height:110px;border-radius:var(--r14);
+      background:linear-gradient(135deg, rgba(22,163,74,.35), rgba(187,247,208,.9));
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .iname{margin-top:10px;text-align:center;font-size:12px;font-weight:950;color:var(--g-950)}
+    .bul{margin-top:8px;font-size:11px;line-height:1.6;color:var(--muted)}
+    .bul div{margin:2px 0}
+
+    /* Tentang */
+    .about{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .left{width:290px;max-width:100%;display:flex;flex-direction:column;gap:14px}
+    .ph{
+      height:150px;border-radius:var(--r22);
+      background:linear-gradient(135deg, rgba(22,163,74,.35), rgba(187,247,208,.95));
+      border:1px solid var(--line);
+      overflow:hidden;
+    }
+    .ph img{width:100%;height:100%;object-fit:cover;display:block}
+    .right{flex:1;min-width:260px}
+    .right h3{margin:0;text-align:center;font-size:24px;font-weight:950;color:var(--g-950);line-height:1.2}
+    .right p{margin:10px auto 0;max-width:560px;text-align:center;font-size:12px;line-height:1.75;color:var(--muted)}
+
+    /* FAQ */
+    .faqwrap{
+      margin-top:14px;
+      background:var(--soft2);
+      border:1px solid var(--line);
+      border-radius:var(--r22);
+      padding:16px;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .faqitem{
+      background:#fff;border:1px solid var(--line);border-radius:var(--r14);
+      padding:12px 14px;
+    }
+    .faqbtn{
+      width:100%;border:none;background:transparent;cursor:pointer;
+      display:flex;align-items:center;justify-content:space-between;
+      font-weight:950;font-size:12px;color:var(--g-950);
+    }
+    .faqans{display:none;margin-top:10px;font-size:12px;line-height:1.7;color:var(--muted)}
+
+    footer{margin-top:18px;text-align:center;font-size:11px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 720px){
+      .container{padding:14px 12px 26px}
+      .hero{padding:22px}
+      .hero h1{font-size:36px}
+      .section{padding:18px}
+      .grid3{grid-template-columns:1fr}
+      .grid2{grid-template-columns:1fr}
+      .hide-mobile{display:none}
+      .vidcard video{height:165px}
+    }
+    @media (min-width:721px) and (max-width: 980px){
+      .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAVBAR -->
+    <div class="nav fade">
+      <div class="brand">
+        <img src="asset/img/Logo Bank Sampah.png" alt="Logo">
+        <div>
+          <div class="t1">SIMBASA-CPS</div>
+          <div class="t2 hide-mobile">Bank Sampah Citra Prima Serpong</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a class="pill" href="#beranda">Beranda</a>
+        <a class="pill hide-mobile" href="layanan/index.html">Layanan</a>
+        <a class="pill hide-mobile" href="edukasi/index.html">Edukasi</a>
+        <a class="pill hide-mobile" href="informasi/index.html">Informasi</a>
+        <a class="pill hide-mobile" href="tentangkami/index.html">Tentang</a>
+        <a id="authBtn" class="pill primary" href="role/index.html">Login</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div id="beranda" class="hero fade d2">
+      <div class="glow"></div>
+
+      <h1 id="heroTitle">Dari Sampah<br/>Menjadi Manfaat</h1>
+
+      <p id="heroDesc">
+        SIMBASA-CPS merupakan sistem manajemen bank sampah yang dikembangkan untuk mendukung pengelolaan sampah rumah tangga
+        secara terstruktur, transparan, dan berkelanjutan di lingkungan Perumahan Citra Prima Serpong.
+        <br/><br/>
+        Melalui sistem ini, masyarakat dapat berpartisipasi aktif dalam kegiatan pemilahan dan penyetoran sampah sesuai jenisnya.
+        Setiap setoran akan dicatat oleh pengurus sehingga nasabah dapat memantau riwayat transaksi serta saldo tabungan sampah
+        secara berkala melalui sistem.
+        <br/><br/>
+        Dengan memanfaatkan SIMBASA-CPS, pengelolaan sampah tidak hanya berdampak pada kebersihan lingkungan, namun juga memberikan
+        nilai tambah ekonomi bagi masyarakat serta mendukung upaya pelestarian lingkungan yang berkelanjutan.
+      </p>
+
+      <div class="row">
+        <button id="btnGabungNasabah">Gabung Sebagai Nasabah</button>
+      </div>
+    </div>
+
+    <!-- LAYANAN -->
+    <div id="layanan" class="section fade d3">
+      <h2>Layanan Kami</h2>
+      <div class="sub">
+        Berbagai layanan kami hadir untuk mendukung pengelolaan sampah yang mudah, transparan, dan informatif bagi nasabah.
+      </div>
+
+      <div class="cards">
+        <div class="card hover">
+          <div class="cardhead">
+            <h3>Penyetoran Sampah</h3>
+            <div class="iconbox">♻️</div>
+          </div>
+          <p>
+            Layanan bagi nasabah untuk menyetorkan sampah yang telah dipilah sesuai jenisnya. Informasi penimbangan dan hasil setoran
+            dicatat oleh pengurus dan dapat dilihat oleh nasabah melalui sistem. Dengan pencatatan yang rapi, proses pengelolaan menjadi
+            lebih terukur, transparan, serta mudah dipantau setiap saat.
+          </p>
+        </div>
+
+        <div class="card hover">
+          <div class="cardhead">
+            <h3>Tabungan Sampah</h3>
+            <div class="iconbox">💰</div>
+          </div>
+          <p>
+            Layanan pencatatan saldo tabungan nasabah berdasarkan nilai sampah yang disetorkan. Nasabah dapat memantau saldo tabungan secara
+            transparan dan berkala. Riwayat transaksi tersimpan dengan baik sehingga memudahkan evaluasi, pelaporan, dan perencanaan
+            pengelolaan sampah yang lebih efektif.
+          </p>
+        </div>
+      </div>
+
+      <div class="center">
+        <a class="btn hover" href="layanan/index.html">Selengkapnya ↗</a>
+      </div>
+    </div>
+
+    <!-- EDUKASI -->
+    <div id="edukasi" class="section fade d4">
+      <h2>Edukasi Pengelolaan Sampah</h2>
+      <div class="sub">
+        Pelajari cara mengelola sampah dengan benar melalui panduan dan informasi yang mudah dipahami.
+      </div>
+
+      <div class="vids">
+        <div class="vidcard hover">
+          <video src="asset/video/edukasi-1.mp4" controls></video>
+          <div class="t">Mengapa Pemilahan Sampah Itu Penting?</div>
+          <div class="d">
+            Memahami manfaat pemilahan sampah untuk kebersihan lingkungan, kemudahan pengolahan, serta peningkatan nilai ekonomis.
+          </div>
+          <div class="center">
+            <a class="btn hover" href="edukasi/index.html">Lihat Edukasi Ini ↗</a>
+          </div>
+        </div>
+
+        <div class="vidcard hover">
+          <video src="asset/video/edukasi-2.mp4" controls></video>
+          <div class="t">Cara Memilah Sampah yang Benar!</div>
+          <div class="d">
+            Panduan dasar memilah sampah organik dan anorganik agar mudah dikelola dan memiliki nilai guna.
+          </div>
+          <div class="center">
+            <a class="btn hover" href="edukasi/index.html">Lihat Edukasi Ini ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="center">
+        <a class="btn hover" href="edukasi/index.html">Selengkapnya ↗</a>
+      </div>
+    </div>
+
+    <!-- INFORMASI -->
+    <div id="informasi" class="section fade d5">
+      <h2>Informasi Bank Sampah</h2>
+      <div class="sub">
+        Lihat informasi mengenai daftar jenis sampah dan kategori yang umum disetor untuk memudahkan proses penyetoran.
+      </div>
+
+      <div class="grid3">
+        <div class="infocard hover">
+          <div class="thumb">
+            <img src="asset/img/plastik.png" alt="Plastik" onerror="this.style.display='none'">
+          </div>
+          <div class="iname">Plastik</div>
+          <div class="bul">
+            <div>• Botol Bekas Minuman</div>
+            <div>• Peralatan Makan</div>
+            <div>• Kemasan Sachet</div>
+            <div>• Plastik Wrap</div>
+            <div>• Styrofoam</div>
+          </div>
+          <div class="center"><a class="btn hover" href="informasi/index.html">Lihat Harga ↗</a></div>
+        </div>
+
+        <div class="infocard hover">
+          <div class="thumb">
+            <img src="asset/img/kertas.png" alt="Kertas" onerror="this.style.display='none'">
+          </div>
+          <div class="iname">Kertas</div>
+          <div class="bul">
+            <div>• Kertas Bekas (Koran, Buku)</div>
+            <div>• HVS / Majalah</div>
+            <div>• Kardus / Karton</div>
+          </div>
+          <div class="center"><a class="btn hover" href="informasi/index.html">Lihat Harga ↗</a></div>
+        </div>
+
+        <div class="infocard hover">
+          <div class="thumb">
+            <img src="asset/img/logam.png " alt="Logam" onerror="this.style.display='none'">
+          </div>
+          <div class="iname">Logam</div>
+          <div class="bul">
+            <div>• Kaleng Aluminium</div>
+            <div>• Potongan Besi / Baja Ringan</div>
+          </div>
+          <div class="center"><a class="btn hover" href="informasi/index.html">Lihat Harga ↗</a></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="infocard hover">
+          <div class="thumb">
+            <img src="asset/img/elektrotik.png" alt="Elektronik" onerror="this.style.display='none'">
+          </div>
+          <div class="iname">Elektronik</div>
+          <div class="bul">
+            <div>• TV Bekas</div>
+            <div>• Handphone Bekas</div>
+            <div>• Alat Elektronik Bekas</div>
+            <div>• Lainnya</div>
+          </div>
+          <div class="center"><a class="btn hover" href="informasi/index.html">Lihat Harga ↗</a></div>
+        </div>
+
+        <div class="infocard hover">
+          <div class="thumb">
+            <img src="asset/img/karet.png" alt="Karet" onerror="this.style.display='none'">
+          </div>
+          <div class="iname">Karet</div>
+          <div class="bul">
+            <div>• Ban Bekas</div>
+            <div>• Produk Karet Daur Ulang</div>
+          </div>
+          <div class="center"><a class="btn hover" href="informasi/index.html">Lihat Harga ↗</a></div>
+        </div>
+      </div>
+
+      <div class="center">
+        <a class="btn hover" href="informasi/index.html">Selengkapnya ↗</a>
+      </div>
+    </div>
+
+    <!-- TENTANG -->
+    <div id="tentang" class="section fade d6">
+      <div class="about">
+        <div class="left">
+          <div class="ph hover">
+            <img src="asset/img/Setor Sampah.jpg" Foto 1" onerror="this.style.display='none'">
+          </div>
+          <div class="ph hover">
+            <img src="asset/img/Video 1.jpg"Foto 2" onerror="this.style.display='none'">
+          </div>
+        </div>
+
+        <div class="right">
+          <h3>Mengenal Bank Sampah<br/>Perumahan CPS</h3>
+          <p>
+            Bank Sampah di Perumahan Citra Prima Serpong merupakan inisiatif pengelolaan sampah berbasis masyarakat yang telah berdiri
+            sejak tahun 2013 dengan beberapa unit di dalamnya. Kegiatan ini bertujuan untuk meningkatkan kesadaran lingkungan dan memberikan
+            nilai ekonomi bagi masyarakat melalui pengelolaan sampah yang terkelola serta berkelanjutan.
+          </p>
+          <div class="center">
+            <a class="btn hover" href="tentangkami/index.html">Ketahui Lebih Lanjut ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section fade d7">
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+
+      <div class="faqwrap">
+        <div class="faqitem hover">
+          <button type="button" class="faqbtn" data-faq="1">
+            <span>Apa itu SIMBASA-CPS?</span><span id="ic-1">▾</span>
+          </button>
+          <div id="ans-1" class="faqans">
+            SIMBASA-CPS adalah sistem manajemen bank sampah berbasis web untuk pencatatan setoran, tabungan/saldo, informasi kategori sampah, dan edukasi.
+          </div>
+        </div>
+
+        <div class="faqitem hover">
+          <button type="button" class="faqbtn" data-faq="2">
+            <span>Bagaimana cara melihat saldo tabungan sampah?</span><span id="ic-2">▾</span>
+          </button>
+          <div id="ans-2" class="faqans">
+            Setelah login sebagai nasabah, Anda dapat memantau ringkasan saldo serta riwayat transaksi setoran yang tercatat.
+          </div>
+        </div>
+      </div>
+
+      <div class="center" style="margin-top:14px;font-size:12px;color:var(--muted);">
+        Jika masih terdapat kebingungan, klik tombol di bawah ini!
+      </div>
+      <div class="center" style="margin-top:10px;">
+        <a class="btn hover" href="auth/index.html?mode=login">Hubungi Kami ↗</a>
+      </div>
+    </div>
+
+    <footer>
+      Hak Cipta © 2025 Sistem Manajemen Bank Sampah - Citra Prima Serpong (SIMBASA-CPS). Seluruh hak dilindungi.
+    </footer>
+
+  </div>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faqbtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = btn.getAttribute('data-faq');
+        const ans = document.getElementById('ans-'+id);
+        const ic = document.getElementById('ic-'+id);
+        const open = ans.style.display === 'block';
+        ans.style.display = open ? 'none' : 'block';
+        ic.textContent = open ? '▾' : '▴';
+      });
+    });
+
+    // Session + tampil nama di landing
+    function getSession(){
+      const s1 = localStorage.getItem('simbasa_session');
+      const s2 = sessionStorage.getItem('simbasa_session_temp');
+      try { return JSON.parse(s1 || s2 || 'null'); } catch(e){ return null; }
+    }
+    function getUsers(){
+      try { return JSON.parse(localStorage.getItem('simbasa_users') || '[]'); } catch(e){ return []; }
+    }
+    function clearSession(){
+      localStorage.removeItem('simbasa_session');
+      sessionStorage.removeItem('simbasa_session_temp');
+    }
+
+    const sess = getSession();
+    const authBtn = document.getElementById('authBtn');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroBtn = document.getElementById('heroBtn');
+
+    if(sess && sess.email){
+      const u = getUsers().find(x => (x.email||'').toLowerCase() === (sess.email||'').toLowerCase());
+      if(u){
+        authBtn.textContent = 'Logout';
+        authBtn.href = '#';
+        authBtn.addEventListener('click', (e)=>{
+          e.preventDefault();
+          clearSession();
+          location.reload();
+        });
+
+        heroTitle.innerHTML = `Halo, ${u.name || 'Nasabah'} 👋<br/>Selamat Datang`;
+        heroBtn.textContent = 'Masuk Sebagai Nasabah ↗';
+    
+      }
+    }
+  </script>
+  <script>
+  function getSessionEmail(){
+    try{
+      const s1 = JSON.parse(localStorage.getItem("simbasa_session") || "null");
+      const s2 = JSON.parse(sessionStorage.getItem("simbasa_session_temp") || "null");
+      return (s1 && s1.email) || (s2 && s2.email) || null;
+    }catch(e){ return null; }
+  }
+
+  // tombol gabung jadi nasabah
+  const btnNasabah = document.getElementById("btnGabungNasabah"); 
+  // ⚠️ pastiin tombol kamu kasih id="btnGabungNasabah"
+
+  if(btnNasabah){
+    btnNasabah.addEventListener("click", (e)=>{
+      e.preventDefault();
+      localStorage.setItem("simbasa_role","nasabah"); // set role
+      const email = getSessionEmail();
+      if(!email){
+        location.href = "./auth/index.html?mode=login&role=nasabah";
+      }else{
+        location.href = "./dashboard/nasabah/index.html";
+      }
+    });
+  }
+</script>
+<script>
+  function getSessionEmail(){
+    try {
+      const a = JSON.parse(localStorage.getItem("simbasa_session") || "null");
+      if (a && a.email) return a.email;
+
+      const b = JSON.parse(sessionStorage.getItem("simbasa_session_temp") || "null");
+      if (b && b.email) return b.email;
+    } catch(e){}
+    return null;
+  }
+
+  const btn = document.getElementById("btnGabungNasabah");
+  if (btn){
+    btn.addEventListener("click", () => {
+      const email = getSessionEmail();
+      const role = (localStorage.getItem("simbasa_role") || "").toLowerCase();
+
+      // belum login -> ke auth nasabah
+      if (!email){
+        location.href = "./auth/index.html?role=nasabah";
+        return;
+      }
+
+      // sudah login tapi bukan nasabah
+      if (role !== "nasabah"){
+        alert("Akun ini bukan NASABAH. Silakan login sebagai nasabah.");
+        location.href = "./auth/index.html?role=nasabah";
+        return;
+      }
+
+      // sudah login nasabah -> dashboard nasabah
+      location.href = "./dashboard/nasabah/index.html";
+    });
+  }
+</script>
+
+</body>
+</html>

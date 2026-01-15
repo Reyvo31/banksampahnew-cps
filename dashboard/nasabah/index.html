@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Dashboard Nasabah - SIMBASA-CPS</title>
+
+  <style>
+    :root{
+      --g-950:#052e22;
+      --g-900:#064e3b;
+      --g-800:#065f46;
+      --g-700:#0f766e;
+      --g-650:#128c53;
+      --g-600:#16a34a;
+
+      --bg:#f2fff6;
+      --soft:#ecfdf5;
+      --soft2:#dcfce7;
+      --soft3:#bbf7d0;
+      --line:#86efac;
+
+      --card:#ffffff;
+      --shadow:0 18px 40px rgba(2,44,31,.14);
+      --shadow2:0 12px 26px rgba(2,44,31,.10);
+
+      --r32:32px;
+      --r28:28px;
+      --r22:22px;
+      --r18:18px;
+      --r14:14px;
+      --pill:999px;
+
+      --ink:#052e22;
+      --muted:#14532d;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      overflow-x:hidden;
+    }
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; }
+
+    /* ====== layout ====== */
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 290px 1fr;
+    }
+
+    /* ====== sidebar ====== */
+    .side{
+      position:sticky; top:0;
+      height:100vh;
+      background:linear-gradient(180deg, var(--soft2), #d7f6e1);
+      border-right:1px solid rgba(6,95,70,.15);
+      padding:18px 18px 16px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .sideTop{
+      display:flex; align-items:center; gap:12px;
+      padding:10px 10px;
+      border-radius:var(--r22);
+    }
+    .logoWrap{
+      width:52px;height:52px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.18);
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .logoWrap img{ width:44px; height:44px; object-fit:contain; }
+    .brandTxt b{ display:block; font-size:18px; letter-spacing:.4px; color:var(--g-950); }
+    .brandTxt span{ display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+
+    .sideDivider{
+      height:1px;
+      background:rgba(6,95,70,.18);
+      margin:2px 0 10px;
+    }
+
+    .nav{
+      display:flex; flex-direction:column; gap:14px;
+      padding:0 2px;
+    }
+    .navItem{
+      display:flex; align-items:center; gap:12px;
+      padding:16px 16px;
+      border-radius:18px;
+      font-weight:800;
+      color:var(--g-950);
+      background:transparent;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+      justify-content:flex-start;
+    }
+    .navItem:hover{
+      transform:translateY(-1px);
+      background:rgba(255,255,255,.55);
+      border-color:rgba(6,95,70,.14);
+      box-shadow:0 10px 20px rgba(2,44,31,.08);
+    }
+    .navItem.active{
+      background:#fff;
+      border-color:rgba(6,95,70,.18);
+      box-shadow:0 10px 24px rgba(2,44,31,.10);
+    }
+    .navIcon{
+      width:28px;height:28px;
+      border-radius:10px;
+      background:rgba(22,163,74,.12);
+      border:1px solid rgba(22,163,74,.18);
+      display:flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+      color:var(--g-900);
+      font-size:16px;
+    }
+
+    .sideBottom{
+      margin-top:auto;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .logoutBtn{
+      border:none;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:12px;
+      padding:18px 18px;
+      border-radius:var(--r28);
+      background:var(--g-900);
+      color:#fff;
+      font-weight:950;
+      font-size:18px;
+      box-shadow:0 16px 36px rgba(2,44,31,.16);
+      transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    }
+    .logoutBtn:hover{ transform:translateY(-2px); filter:brightness(1.02); box-shadow:0 20px 44px rgba(2,44,31,.18); }
+    .copyright{
+      text-align:center;
+      font-size:12px;
+      color:rgba(5,46,34,.75);
+      padding-top:6px;
+    }
+
+    /* ====== main ====== */
+    .main{
+      padding:18px 18px 26px;
+    }
+
+    .topbar{
+      background:linear-gradient(180deg, rgba(187,247,208,.75), rgba(220,252,231,.75));
+      border:1px solid rgba(6,95,70,.15);
+      border-radius:var(--r32);
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      box-shadow:0 12px 26px rgba(2,44,31,.06);
+      position:sticky; top:12px;
+      z-index:20;
+      backdrop-filter: blur(6px);
+    }
+
+    .hamb{
+      display:none;
+      border:none;
+      cursor:pointer;
+      width:46px;height:46px;border-radius:16px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.16);
+      box-shadow:0 10px 22px rgba(2,44,31,.08);
+      font-size:20px;
+    }
+
+    .topNav{
+      display:flex; align-items:center; gap:14px;
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(6,95,70,.14);
+      padding:10px 14px;
+      border-radius:var(--pill);
+      overflow:auto;
+      scrollbar-width: none;
+    }
+    .topNav::-webkit-scrollbar{ display:none; }
+    .topNav a{
+      white-space:nowrap;
+      padding:8px 12px;
+      border-radius:var(--pill);
+      font-weight:900;
+      color:rgba(5,46,34,.88);
+      transition:background .12s ease, transform .12s ease;
+    }
+    .topNav a:hover{ background:rgba(22,163,74,.10); transform:translateY(-1px); }
+
+    .topRight{
+      display:flex; align-items:center; gap:12px;
+      flex:0 0 auto;
+    }
+    .bell{
+      width:46px;height:46px;border-radius:16px;
+      background:rgba(255,255,255,.65);
+      border:1px solid rgba(6,95,70,.14);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 10px 22px rgba(2,44,31,.06);
+      cursor:pointer;
+      transition:transform .12s ease;
+    }
+    .bell:hover{ transform:translateY(-1px); }
+    .profile{
+      display:flex; align-items:center; gap:12px;
+      background:rgba(255,255,255,.65);
+      border:1px solid rgba(6,95,70,.14);
+      padding:10px 14px;
+      border-radius:var(--r28);
+      min-width:240px;
+      box-shadow:0 10px 22px rgba(2,44,31,.06);
+    }
+    .avatar{
+      width:46px;height:46px;border-radius:999px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.18);
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; }
+    .pname{ font-weight:950; font-size:18px; color:var(--g-950); line-height:1.1; }
+    .prole{ font-size:13px; font-weight:900; color:rgba(5,46,34,.75); margin-top:2px; }
+
+    /* ====== content header ====== */
+    .content{
+      margin-top:18px;
+      padding:0 6px;
+    }
+    .crumb{
+      font-size:18px;
+      color:rgba(5,46,34,.78);
+      font-weight:800;
+      margin:8px 0 2px;
+    }
+    .crumb b{ color:var(--g-900); }
+    .pageTitle{
+      margin:0;
+      font-size:54px;
+      font-weight:950;
+      color:var(--g-900);
+      letter-spacing:.2px;
+    }
+
+    /* ====== cards & sections ====== */
+    .section{
+      display:none;
+      animation:fadeUp .22s ease both;
+    }
+    .section.active{ display:block; }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .rowTop{
+      margin-top:14px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .cards{
+      display:flex; gap:16px; flex-wrap:wrap;
+      flex:1 1 520px;
+      min-width:320px;
+    }
+    .miniCard{
+      flex:1 1 280px;
+      min-width:260px;
+      background:var(--card);
+      border:1px solid rgba(6,95,70,.14);
+      border-radius:var(--r22);
+      padding:18px 18px;
+      box-shadow:0 14px 30px rgba(2,44,31,.10);
+      display:flex; align-items:flex-start; gap:14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .miniCard.dark{
+      background:var(--g-900);
+      color:#fff;
+      border-color:transparent;
+      box-shadow:0 18px 40px rgba(2,44,31,.18);
+    }
+    .miniIcon{
+      width:46px;height:46px;border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff;
+      flex:0 0 auto;
+      font-size:22px;
+    }
+    .miniCard:not(.dark) .miniIcon{
+      background:rgba(22,163,74,.12);
+      border:1px solid rgba(22,163,74,.20);
+      color:var(--g-900);
+    }
+    .miniLabel{
+      font-size:20px;
+      font-weight:950;
+      margin:0;
+      line-height:1.15;
+    }
+    .miniValue{
+      margin-top:8px;
+      font-size:22px;
+      font-weight:950;
+    }
+
+    /* ===== month dropdown ===== */
+    .monthWrap{
+      flex:0 0 auto;
+      min-width:320px;
+      position:relative;
+    }
+    .monthBtn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      background:var(--g-900);
+      color:#fff;
+      font-weight:950;
+      font-size:18px;
+      padding:16px 18px;
+      border-radius:18px;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 18px 40px rgba(2,44,31,.18);
+    }
+    .monthBtn .left{
+      display:flex; align-items:center; gap:12px;
+    }
+    .calIcon{
+      width:38px;height:38px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.20);
+      font-size:18px;
+    }
+    .caret{
+      width:0;height:0;
+      border-left:7px solid transparent;
+      border-right:7px solid transparent;
+      border-top:8px solid rgba(255,255,255,.92);
+    }
+
+    .picker{
+      position:absolute;
+      right:0;
+      top:62px;
+      width:320px;
+      background:rgba(220,252,231,.98);
+      border:1px solid rgba(6,95,70,.16);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:none;
+      z-index:40;
+      transform-origin:top right;
+      animation:pop .18s ease both;
+    }
+    @keyframes pop{
+      from{ opacity:0; transform:scale(.96) translateY(-6px); }
+      to{ opacity:1; transform:scale(1) translateY(0); }
+    }
+    .picker.show{ display:block; }
+    .yearRow{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      font-weight:950;
+      color:var(--g-900);
+      padding:6px 2px 10px;
+    }
+    .ybtn{
+      border:none; cursor:pointer;
+      width:38px;height:34px;border-radius:12px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.16);
+      box-shadow:0 10px 18px rgba(2,44,31,.08);
+      font-size:18px;
+      font-weight:950;
+      color:var(--g-900);
+    }
+    .ytext{ font-size:14px; letter-spacing:.4px; }
+    .mgrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    .mbtn{
+      border:none; cursor:pointer;
+      padding:9px 10px;
+      border-radius:10px;
+      font-weight:900;
+      font-size:12px;
+      background:var(--g-900);
+      color:#fff;
+      transition:transform .12s ease, filter .12s ease;
+    }
+    .mbtn:hover{ transform:translateY(-1px); filter:brightness(1.05); }
+    .mbtn.active{
+      background:#dffbe8;
+      color:var(--g-900);
+      border:1px solid rgba(6,95,70,.18);
+    }
+
+    /* ===== big chart card ===== */
+    .bigCard{
+      margin-top:18px;
+      background:var(--card);
+      border:1px solid rgba(6,95,70,.14);
+      border-radius:var(--r22);
+      box-shadow:0 16px 36px rgba(2,44,31,.12);
+      padding:18px 18px 16px;
+      overflow:hidden;
+    }
+    .bigTitle{
+      font-weight:950;
+      color:var(--g-900);
+      font-size:20px;
+      margin:0 0 12px;
+    }
+
+    /* simple chart */
+    .chart{
+      width:100%;
+      height:260px;
+      background:linear-gradient(180deg, rgba(220,252,231,.35), #fff);
+      border-radius:18px;
+      border:1px solid rgba(6,95,70,.12);
+      padding:14px 14px 10px;
+      position:relative;
+      overflow:hidden;
+    }
+    .yAxis{
+      position:absolute; left:16px; top:18px; bottom:34px;
+      width:46px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      color:rgba(5,46,34,.74);
+      font-weight:900;
+      font-size:14px;
+    }
+    .yLine{
+      position:absolute; left:66px; top:18px; bottom:34px;
+      width:2px;
+      background:rgba(6,95,70,.55);
+      border-radius:2px;
+    }
+    .bars{
+      position:absolute;
+      left:78px; right:12px; top:18px; bottom:34px;
+      display:flex;
+      align-items:flex-end;
+      gap:14px;
+    }
+    .barItem{
+      flex:1 1 0;
+      min-width:36px;
+      display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+      gap:8px;
+    }
+    .bar{
+      width:100%;
+      max-width:48px;
+      border-radius:10px;
+      background:rgba(22,163,74,.18);
+      border:1px solid rgba(22,163,74,.22);
+      height:10px;
+      position:relative;
+      overflow:visible;
+      transition:height .22s ease, background .22s ease;
+    }
+    .bar.dark{
+      background:var(--g-900);
+      border-color:transparent;
+      box-shadow:0 10px 22px rgba(2,44,31,.14);
+    }
+    .barVal{
+      position:absolute;
+      top:-22px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:14px;
+      font-weight:950;
+      color:rgba(5,46,34,.85);
+      white-space:nowrap;
+    }
+    .barLabel{
+      font-size:14px;
+      font-weight:900;
+      color:rgba(5,46,34,.82);
+    }
+    .xLine{
+      position:absolute; left:66px; right:12px; bottom:34px; height:2px;
+      background:rgba(6,95,70,.55);
+      border-radius:2px;
+    }
+
+    /* ===== transaksi ===== */
+    .txHead{
+      margin-top:14px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .searchBox{
+      display:flex; align-items:center; gap:10px;
+      background:#fff;
+      border:1px solid rgba(6,95,70,.18);
+      border-radius:14px;
+      padding:12px 12px;
+      min-width:340px;
+      box-shadow:0 12px 26px rgba(2,44,31,.08);
+    }
+    .searchBox input{
+      border:none; outline:none;
+      width:100%;
+      font-weight:800;
+      font-size:14px;
+      color:var(--g-950);
+    }
+    .sIcon{
+      width:34px;height:34px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(22,163,74,.12);
+      border:1px solid rgba(22,163,74,.18);
+      font-weight:950;
+      color:var(--g-900);
+      flex:0 0 auto;
+    }
+    .filterBtn{
+      width:40px;height:40px;border-radius:14px;
+      border:none; cursor:pointer;
+      background:rgba(22,163,74,.12);
+      border:1px solid rgba(22,163,74,.18);
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;
+      color:var(--g-900);
+    }
+
+    .tableCard{
+      margin-top:16px;
+      background:rgba(220,252,231,.55);
+      border:1px solid rgba(6,95,70,.14);
+      border-radius:var(--r22);
+      box-shadow:0 16px 36px rgba(2,44,31,.10);
+      overflow:hidden;
+    }
+    .tableTop{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:16px 16px 10px;
+      flex-wrap:wrap;
+    }
+    .tableTop h3{
+      margin:0;
+      font-size:34px;
+      font-weight:950;
+      color:var(--g-900);
+      letter-spacing:.2px;
+    }
+    .tableActions{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap:wrap;
+    }
+    .pillBtn{
+      border:none; cursor:pointer;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:950;
+      background:var(--g-900);
+      color:#fff;
+      box-shadow:0 12px 26px rgba(2,44,31,.12);
+      display:flex; align-items:center; gap:10px;
+      white-space:nowrap;
+    }
+    .pillBtn.light{
+      background:#fff;
+      color:var(--g-900);
+      border:1px solid rgba(6,95,70,.18);
+      box-shadow:0 10px 20px rgba(2,44,31,.08);
+    }
+    .smallBox{
+      padding:10px 12px;
+      border-radius:14px;
+      background:var(--g-900);
+      color:#fff;
+      font-weight:950;
+      display:flex; align-items:center; gap:10px;
+      min-width:116px;
+      justify-content:center;
+    }
+    .smallBox.light{
+      background:#fff;
+      color:var(--g-900);
+      border:1px solid rgba(6,95,70,.18);
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+    }
+    thead th{
+      background:rgba(6,95,70,.72);
+      color:#fff;
+      padding:14px 12px;
+      font-size:14px;
+      font-weight:950;
+      border-right:1px solid rgba(255,255,255,.18);
+    }
+    thead th:first-child{ border-top-left-radius:14px; }
+    thead th:last-child{ border-top-right-radius:14px; border-right:none; }
+    tbody td{
+      background:rgba(220,252,231,.25);
+      padding:14px 12px;
+      font-size:14px;
+      font-weight:800;
+      color:rgba(5,46,34,.88);
+      border-right:1px solid rgba(6,95,70,.18);
+      border-bottom:1px solid rgba(6,95,70,.18);
+    }
+    tbody tr:last-child td{ border-bottom:none; }
+    tbody td:last-child{ border-right:none; }
+    .proofLink{
+      color:var(--g-900);
+      font-weight:950;
+      cursor:pointer;
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    /* ===== modal bukti ===== */
+    .overlay{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:200;
+    }
+    .overlay.show{ display:flex; }
+    .modal{
+      width:min(860px, 96vw);
+      background:rgba(187,247,208,.92);
+      border:1px solid rgba(6,95,70,.16);
+      border-radius:24px;
+      box-shadow:0 26px 70px rgba(0,0,0,.20);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding:12px 12px;
+      display:flex; align-items:center; justify-content:flex-end;
+      gap:10px;
+    }
+    .closeBtn{
+      width:44px;height:44px;border-radius:16px;
+      border:none; cursor:pointer;
+      background:#e9fff0;
+      border:1px solid rgba(6,95,70,.18);
+      font-size:20px;
+      font-weight:950;
+      color:var(--g-900);
+    }
+    .modalBody{
+      padding:10px 18px 18px;
+    }
+    .proofFrame{
+      border-radius:18px;
+      overflow:hidden;
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(6,95,70,.16);
+      padding:10px;
+    }
+    .proofFrame img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:14px;
+      object-fit:cover;
+    }
+
+    /* ===== jadwal ===== */
+    .schedWrap{
+      margin-top:16px;
+      background:rgba(6,95,70,.52);
+      border:1px solid rgba(6,95,70,.14);
+      border-radius:var(--r22);
+      box-shadow:0 16px 36px rgba(2,44,31,.12);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .schedTitlePill{
+      display:inline-flex;
+      padding:14px 18px;
+      border-radius:16px;
+      background:#fff;
+      border:2px dotted rgba(6,95,70,.55);
+      font-weight:950;
+      color:var(--g-900);
+      min-width:360px;
+      justify-content:center;
+      margin-bottom:18px;
+    }
+
+    .schedGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1.3fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .schedBox{
+      background:#fff;
+      border:2px dotted rgba(6,95,70,.55);
+      border-radius:18px;
+      padding:16px 16px;
+      box-shadow:0 10px 22px rgba(2,44,31,.10);
+      min-height:122px;
+    }
+    .schedBox.center{
+      display:flex; align-items:center; justify-content:center;
+      text-align:center;
+      gap:8px;
+      flex-direction:column;
+    }
+    .bigNum{
+      font-size:44px;
+      font-weight:950;
+      color:var(--g-900);
+      line-height:1;
+    }
+    .smallNote{
+      font-weight:900;
+      color:rgba(5,46,34,.80);
+      font-size:14px;
+    }
+
+    .tw{
+      display:flex; gap:12px; align-items:flex-start;
+    }
+    .twIcon{
+      width:44px;height:44px;border-radius:16px;
+      background:rgba(22,163,74,.12);
+      border:1px solid rgba(22,163,74,.18);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--g-900);
+      font-size:18px;
+      flex:0 0 auto;
+    }
+    .twTitle{
+      font-weight:950;
+      color:var(--g-900);
+      font-size:18px;
+      margin:0;
+    }
+    .twRow{
+      display:flex; gap:18px; flex-wrap:wrap;
+      margin-top:10px;
+      color:rgba(5,46,34,.86);
+      font-weight:900;
+      font-size:14px;
+      align-items:flex-end;
+    }
+    .twDate{
+      display:flex; gap:10px; align-items:flex-end;
+    }
+    .twDate .d{
+      font-size:34px; font-weight:950; color:var(--g-900); line-height:1;
+    }
+    .twDate .m{
+      font-size:14px; font-weight:950; color:rgba(5,46,34,.85);
+    }
+    .twTime{
+      display:flex; gap:10px; align-items:flex-end;
+    }
+    .twTime .label{ font-weight:950; color:rgba(5,46,34,.72); }
+    .twTime .t{ font-weight:950; color:rgba(5,46,34,.90); }
+
+    .locTitle{ margin:0; font-size:18px; font-weight:950; color:var(--g-900); }
+    .locName{ margin-top:8px; font-weight:950; color:rgba(5,46,34,.92); font-size:14px; }
+    .locAddr{ margin-top:6px; font-weight:800; color:rgba(5,46,34,.78); font-size:12px; line-height:1.45; }
+
+    /* ===== helper ===== */
+    .hide{ display:none !important; }
+
+    /* ===== responsive ===== */
+    @media (max-width: 1060px){
+      .app{ grid-template-columns: 260px 1fr; }
+      .pageTitle{ font-size:44px; }
+      .profile{ min-width:200px; }
+      .schedGrid{ grid-template-columns: 1fr; }
+      .schedTitlePill{ min-width: unset; width:100%; }
+    }
+
+    @media (max-width: 860px){
+      .app{ grid-template-columns: 1fr; }
+      .side{
+        position:fixed; left:0; top:0; bottom:0;
+        width:290px;
+        transform:translateX(-102%);
+        transition:transform .18s ease;
+        z-index:120;
+        box-shadow:0 30px 70px rgba(0,0,0,.20);
+      }
+      .side.show{ transform:translateX(0); }
+      .main{ padding:12px 12px 22px; }
+      .hamb{ display:inline-flex; align-items:center; justify-content:center; }
+      .topbar{ top:8px; }
+      .profile{ min-width:unset; }
+      .pageTitle{ font-size:40px; }
+      .monthWrap{ min-width: min(360px, 100%); width:100%; }
+      .searchBox{ min-width:min(380px, 100%); width:100%; }
+      .tableTop h3{ font-size:28px; }
+      .tableCard{ overflow:auto; }
+      table{ min-width:980px; }
+    }
+
+    @media (max-width: 520px){
+      .pageTitle{ font-size:34px; }
+      .crumb{ font-size:16px; }
+      .miniCard{ min-width:unset; }
+      .bars{ gap:10px; }
+      .barLabel{ font-size:12px; }
+      .yAxis{ font-size:12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side" id="sidebar">
+      <div>
+        <div class="sideTop">
+          <div class="logoWrap">
+            <!-- ganti src logo kamu kalau perlu -->
+            <img src="../../asset/img/Logo Bank Sampah.png" alt="Logo">
+          </div>
+          <div class="brandTxt">
+            <b>SIMBASA-CPS</b>
+            <span>Dashboard Nasabah</span>
+          </div>
+        </div>
+        <div class="sideDivider"></div>
+
+        <div class="nav">
+          <button class="navItem active" id="navDash" type="button" data-target="secDashboard">
+            <span class="navIcon">▦</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="navItem" id="navTx" type="button" data-target="secTransaksi">
+            <span class="navIcon">⇄</span>
+            <span>Transaksi Sampah</span>
+          </button>
+
+          <button class="navItem" id="navSched" type="button" data-target="secJadwal">
+            <span class="navIcon">i</span>
+            <span>Jadwal Kegiatan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sideBottom">
+        <div class="sideDivider"></div>
+        <button class="logoutBtn" id="btnLogout" type="button">Keluar <span style="font-size:20px;">⎋</span></button>
+        <div class="copyright">Hak Cipta © 2025 SIMBASA-CPS</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <button class="hamb" id="hamb" type="button">☰</button>
+
+        <nav class="topNav" aria-label="Menu utama">
+          <a href="../index.html">Beranda</a>
+          <a href="../layanan/index.html">Layanan</a>
+          <a href="../edukasi/index.html">Edukasi</a>
+          <a href="../informasi/index.html">Informasi</a>
+          <a href="../tentangkami/index.html">Tentang Kami</a>
+        </nav>
+
+        <div class="topRight">
+          <div class="bell" id="bell" title="Notifikasi">🔔</div>
+          <div class="profile">
+            <div class="avatar">
+              <img id="avatarImg" src="../asset/img/Logo Bank Sampah.png" alt="Foto Profil">
+            </div>
+            <div>
+              <div class="pname" id="pname">Nurma</div>
+              <div class="prole" id="prole">Nasabah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="crumb" id="crumb"><b>Beranda</b> / Dashboard</div>
+        <h1 class="pageTitle" id="title">Dashboard</h1>
+
+        <!-- ===================== SECTION: DASHBOARD ===================== -->
+        <section class="section active" id="secDashboard">
+          <div class="rowTop">
+            <div class="cards">
+              <div class="miniCard dark">
+                <div class="miniIcon">🗑️</div>
+                <div>
+                  <p class="miniLabel">Total Penyetoran Sampah</p>
+                  <div class="miniValue" id="sumKg">50.51 Kg</div>
+                </div>
+              </div>
+
+              <div class="miniCard">
+                <div class="miniIcon">💳</div>
+                <div>
+                  <p class="miniLabel">Total Tabungan</p>
+                  <div class="miniValue" id="sumRp">Rp200.000</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="monthWrap" id="dashMonthWrap">
+              <button class="monthBtn" id="dashMonthBtn" type="button">
+                <div class="left">
+                  <div class="calIcon">📅</div>
+                  <div id="dashMonthLabel">Desember 2025</div>
+                </div>
+                <div class="caret"></div>
+              </button>
+
+              <div class="picker" id="dashPicker">
+                <div class="yearRow">
+                  <button class="ybtn" id="dashYearPrev" type="button">‹</button>
+                  <div class="ytext" id="dashYearText">2025</div>
+                  <button class="ybtn" id="dashYearNext" type="button">›</button>
+                </div>
+                <div class="mgrid" id="dashMonthGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bigCard">
+            <div class="bigTitle">Grafik Penyetoran Sampah (Kg)</div>
+            <div class="chart" aria-label="Grafik penyetoran sampah">
+              <div class="yAxis">
+                <div>100</div>
+                <div>50</div>
+                <div>0</div>
+              </div>
+              <div class="yLine"></div>
+              <div class="xLine"></div>
+              <div class="bars" id="bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SECTION: TRANSAKSI ===================== -->
+        <section class="section" id="secTransaksi">
+          <div class="txHead">
+            <div></div>
+            <div class="searchBox">
+              <div class="sIcon">🔎</div>
+              <input id="txSearch" type="text" placeholder="Cari">
+              <button class="filterBtn" type="button" id="txFilter" title="Filter">⚙️</button>
+            </div>
+          </div>
+
+          <div class="tableCard">
+            <div class="tableTop">
+              <h3>Hasil Transaksi Sampah Nasabah</h3>
+
+              <div class="tableActions">
+                <div class="smallBox">Halaman</div>
+                <div class="smallBox light" id="pageNum">1</div>
+                <button class="pillBtn" type="button" id="pageNext">▶</button>
+                <button class="pillBtn" type="button" id="showAll">Tampilkan Semua</button>
+              </div>
+            </div>
+
+            <div style="padding:0 10px 14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:140px;">Tanggal</th>
+                    <th style="width:170px;">Total Penyetoran (Kg)</th>
+                    <th style="width:170px;">Jenis Sampah</th>
+                    <th style="width:120px;">Bukti</th>
+                    <th style="width:160px;">Jumlah Pemasukan</th>
+                    <th style="width:170px;">Jumlah Pengeluaran</th>
+                    <th style="width:140px;">Sisa Saldo</th>
+                  </tr>
+                </thead>
+                <tbody id="txBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SECTION: JADWAL ===================== -->
+        <section class="section" id="secJadwal">
+          <div class="rowTop" style="align-items:flex-start;">
+            <div style="flex:1 1 520px;"></div>
+
+            <div class="monthWrap" id="schedMonthWrap">
+              <button class="monthBtn" id="schedMonthBtn" type="button" style="background:var(--g-900);">
+                <div class="left">
+                  <div class="calIcon">📅</div>
+                  <div id="schedMonthLabel">Januari 2026</div>
+                </div>
+                <div class="caret"></div>
+              </button>
+
+              <div class="picker" id="schedPicker" style="width:320px;">
+                <div class="yearRow">
+                  <button class="ybtn" id="schedYearPrev" type="button">‹</button>
+                  <div class="ytext" id="schedYearText">2026</div>
+                  <button class="ybtn" id="schedYearNext" type="button">›</button>
+                </div>
+                <div class="mgrid" id="schedMonthGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="schedWrap">
+            <div class="schedTitlePill">Jadwal Penimbangan Sampah</div>
+
+            <div class="schedGrid">
+              <div class="schedBox center">
+                <div class="bigNum" id="countNum">19</div>
+                <div class="smallNote" id="countText">Hari lagi!</div>
+              </div>
+
+              <div class="schedBox">
+                <div class="tw">
+                  <div class="twIcon">📅</div>
+                  <div style="flex:1;">
+                    <p class="twTitle">Tanggal &amp; Waktu</p>
+                    <div class="twRow">
+                      <div class="twDate">
+                        <div class="d" id="schedDay">20</div>
+                        <div class="m">
+                          <div id="schedMonthTxt">Januari</div>
+                          <div id="schedYearTxt">2026</div>
+                        </div>
+                      </div>
+
+                      <div class="twTime">
+                        <div class="label">Jam</div>
+                        <div class="t" id="schedTime">08.00–11.30</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="schedBox">
+                <div class="tw">
+                  <div class="twIcon">🏠</div>
+                  <div style="flex:1;">
+                    <p class="locTitle">Lokasi</p>
+                    <div class="locName" id="locName">Bank Sampah Rosella</div>
+                    <div class="locAddr" id="locAddr">
+                      Perumahan Citra Prima Serpong 2 Blok HH 3, RT 003/RW 006, Kelurahan Muncul, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL BUKTI -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Bukti transaksi">
+      <div class="modalTop">
+        <button class="closeBtn" id="closeModal" type="button">×</button>
+      </div>
+      <div class="modalBody">
+        <div class="proofFrame">
+          <!-- placeholder bukti -->
+          <img id="proofImg" src="https://images.unsplash.com/photo-1581579185169-8c8e3c3f7f60?auto=format&fit=crop&w=1200&q=60" alt="Bukti Transaksi">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       SESSION & GUARD
+    ========================================================= */
+    function getSession(){
+      try{
+        const a = localStorage.getItem("simbasa_session");
+        const b = sessionStorage.getItem("simbasa_session_temp");
+        return JSON.parse(a || b || "null");
+      }catch(e){ return null; }
+    }
+    function clearSession(){
+      localStorage.removeItem("simbasa_session");
+      sessionStorage.removeItem("simbasa_session_temp");
+    }
+    const session = getSession();
+    // wajib nasabah
+    if(!session || (session.role && session.role !== "nasabah")){
+      // kalau belum login / salah role
+      location.href = "../role/index.html";
+    }
+
+    // set header profile
+    document.getElementById("pname").textContent = (session && session.name) ? session.name : "Nasabah";
+    document.getElementById("prole").textContent = "Nasabah";
+
+    // logout
+    document.getElementById("btnLogout").addEventListener("click", ()=>{
+      clearSession();
+      location.href = "../../index.html";
+    });
+
+    // notif (dummy)
+    document.getElementById("bell").addEventListener("click", ()=>{
+      alert("Belum ada notifikasi baru 🙂");
+    });
+
+    /* =========================================================
+       SIDEBAR TOGGLE (MOBILE)
+    ========================================================= */
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("hamb").addEventListener("click", ()=>{
+      sidebar.classList.toggle("show");
+    });
+    // close sidebar when click outside (mobile)
+    document.addEventListener("click", (e)=>{
+      const isMobile = window.matchMedia("(max-width: 860px)").matches;
+      if(!isMobile) return;
+      const insideSide = sidebar.contains(e.target);
+      const insideHamb = document.getElementById("hamb").contains(e.target);
+      if(!insideSide && !insideHamb){
+        sidebar.classList.remove("show");
+      }
+    });
+
+    /* =========================================================
+       NAV (ONE PAGE, 3 SECTIONS)
+    ========================================================= */
+    const navItems = document.querySelectorAll(".navItem");
+    const sections = ["secDashboard","secTransaksi","secJadwal"];
+
+    function setActiveSection(id){
+      // set active section
+      sections.forEach(s => document.getElementById(s).classList.toggle("active", s === id));
+      // set active nav
+      navItems.forEach(btn => btn.classList.toggle("active", btn.dataset.target === id));
+      // set crumb & title
+      const crumb = document.getElementById("crumb");
+      const title = document.getElementById("title");
+
+      if(id === "secDashboard"){
+        crumb.innerHTML = "<b>Beranda</b> / Dashboard";
+        title.textContent = "Dashboard";
+      }else if(id === "secTransaksi"){
+        crumb.innerHTML = "<b>Beranda</b> / Transaksi Sampah";
+        title.textContent = "Transaksi Sampah";
+      }else{
+        crumb.innerHTML = "<b>Beranda</b> / Informasi Jadwal";
+        title.textContent = "Informasi Jadwal";
+      }
+
+      // close sidebar on mobile after click
+      if(window.matchMedia("(max-width: 860px)").matches){
+        sidebar.classList.remove("show");
+      }
+    }
+
+    navItems.forEach(btn=>{
+      btn.addEventListener("click", ()=> setActiveSection(btn.dataset.target));
+    });
+
+    /* =========================================================
+       MONTH PICKER (REUSABLE)
+    ========================================================= */
+    const MONTHS = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+    function buildMonthGrid(container, activeMonthIdx, onPick){
+      container.innerHTML = "";
+      MONTHS.forEach((m, idx)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mbtn" + (idx === activeMonthIdx ? " active" : "");
+        b.textContent = m;
+        b.addEventListener("click", ()=> onPick(idx));
+        container.appendChild(b);
+      });
+    }
+
+    function wirePicker(cfg){
+      // cfg: { btn, picker, yearText, yearPrev, yearNext, grid, getState, setState, onChange }
+      function closeAllPickers(except){
+        document.querySelectorAll(".picker").forEach(p=>{
+          if(p !== except) p.classList.remove("show");
+        });
+      }
+
+      cfg.btn.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const willShow = !cfg.picker.classList.contains("show");
+        closeAllPickers(cfg.picker);
+        cfg.picker.classList.toggle("show", willShow);
+      });
+
+      cfg.yearPrev.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const st = cfg.getState();
+        cfg.setState({ year: st.year - 1 });
+        cfg.onChange();
+      });
+      cfg.yearNext.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const st = cfg.getState();
+        cfg.setState({ year: st.year + 1 });
+        cfg.onChange();
+      });
+
+      // close when click outside
+      document.addEventListener("click", ()=>{
+        cfg.picker.classList.remove("show");
+      });
+
+      // prevent click inside picker from closing
+      cfg.picker.addEventListener("click", (e)=> e.stopPropagation());
+
+      // init render
+      cfg.onChange();
+    }
+
+    /* =========================================================
+       DASHBOARD DATA & RENDER
+    ========================================================= */
+    const dashboardState = { year: 2025, month: 11 }; // Desember 2025
+
+    // bar chart: monthly kg (Jan..Dec)
+    const kgByYear = {
+      2025: [10,20,10,0,30,20,20,10,20,30,20,8],
+      2026: [12,18,9,6,24,18,16,9,14,22,18,10]
+    };
+
+    function formatRp(n){
+      // n as number
+      const s = Math.round(n).toString();
+      return "Rp" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function renderDashboard(){
+      // month label
+      document.getElementById("dashMonthLabel").textContent = MONTHS[dashboardState.month] + " " + dashboardState.year;
+      document.getElementById("dashYearText").textContent = dashboardState.year;
+
+      // active month buttons
+      buildMonthGrid(
+        document.getElementById("dashMonthGrid"),
+        dashboardState.month,
+        (mIdx)=>{
+          dashboardState.month = mIdx;
+          // close picker after pick
+          document.getElementById("dashPicker").classList.remove("show");
+          renderDashboard();
+        }
+      );
+
+      // chart
+      const bars = document.getElementById("bars");
+      bars.innerHTML = "";
+
+      const data = kgByYear[dashboardState.year] || kgByYear[2025];
+      const maxY = 100; // like design scale
+      const totalKg = data.reduce((a,b)=>a+b,0);
+
+      // dummy tabungan based on kg (biar berubah dikit)
+      const tabungan = totalKg * 4000; // 4k/kg dummy
+
+      document.getElementById("sumKg").textContent = totalKg.toFixed(2) + " Kg";
+      document.getElementById("sumRp").textContent = formatRp(tabungan);
+
+      const darkMonths = new Set([4,9]); // Mei, Okt (biar mirip desain highlight)
+      data.forEach((val, idx)=>{
+        const item = document.createElement("div");
+        item.className = "barItem";
+
+        const bar = document.createElement("div");
+        bar.className = "bar" + (darkMonths.has(idx) ? " dark" : "");
+        const h = Math.max(6, Math.min(100, (val/maxY)*100)) + "%";
+        bar.style.height = h;
+
+        const v = document.createElement("div");
+        v.className = "barVal";
+        v.textContent = val + "kg";
+        bar.appendChild(v);
+
+        const label = document.createElement("div");
+        label.className = "barLabel";
+        // Jan, Feb, Mar, Apr, Mei, Jun, Jul, Agust, Sep, Okt, Nov, Des
+        const short = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agust","Sep","Okt","Nov","Des"][idx];
+        label.textContent = short;
+
+        item.appendChild(bar);
+        item.appendChild(label);
+        bars.appendChild(item);
+      });
+    }
+
+    wirePicker({
+      btn: document.getElementById("dashMonthBtn"),
+      picker: document.getElementById("dashPicker"),
+      yearText: document.getElementById("dashYearText"),
+      yearPrev: document.getElementById("dashYearPrev"),
+      yearNext: document.getElementById("dashYearNext"),
+      grid: document.getElementById("dashMonthGrid"),
+      getState: ()=>({ year: dashboardState.year, month: dashboardState.month }),
+      setState: (p)=>{ if(typeof p.year==="number") dashboardState.year=p.year; if(typeof p.month==="number") dashboardState.month=p.month; },
+      onChange: renderDashboard
+    });
+
+    renderDashboard();
+
+    /* =========================================================
+       TRANSAKSI DATA & RENDER
+    ========================================================= */
+    const txData = [
+      {
+        date: "20/12/2025",
+        kg: 5.1,
+        jenis: "Plastik, Kertas",
+        pemasukan: 12000,
+        pengeluaran: 0,
+        saldo: 12000,
+        proofImg: "https://images.unsplash.com/photo-1581579185169-8c8e3c3f7f60?auto=format&fit=crop&w=1200&q=60"
+      }
+    ];
+
+    let showAllTx = false;
+
+    function renderTx(){
+      const q = (document.getElementById("txSearch").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("txBody");
+      tbody.innerHTML = "";
+
+      const filtered = txData.filter(r=>{
+        const hay = (r.date+" "+r.jenis+" "+formatRp(r.pemasukan)+" "+formatRp(r.saldo)).toLowerCase();
+        return hay.includes(q);
+      });
+
+      const rows = showAllTx ? filtered : filtered.slice(0, 10);
+
+      rows.forEach(r=>{
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>${r.date}</td>
+          <td>${r.kg} Kg</td>
+          <td>${r.jenis}</td>
+          <td><span class="proofLink" data-proof="${encodeURIComponent(r.proofImg)}">Klik di Sini!</span></td>
+          <td>${formatRp(r.pemasukan)}</td>
+          <td>${formatRp(r.pengeluaran)}</td>
+          <td>${formatRp(r.saldo)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // link proof
+      tbody.querySelectorAll(".proofLink").forEach(el=>{
+        el.addEventListener("click", ()=>{
+          const img = decodeURIComponent(el.getAttribute("data-proof") || "");
+          openProof(img);
+        });
+      });
+    }
+
+    document.getElementById("txSearch").addEventListener("input", renderTx);
+    document.getElementById("txFilter").addEventListener("click", ()=>{
+      alert("Filter (prototype) belum aktif 🙂\nKamu bisa pakai kolom Cari dulu ya.");
+    });
+
+    document.getElementById("showAll").addEventListener("click", ()=>{
+      showAllTx = !showAllTx;
+      document.getElementById("showAll").textContent = showAllTx ? "Tampilkan Ringkas" : "Tampilkan Semua";
+      renderTx();
+    });
+
+    document.getElementById("pageNext").addEventListener("click", ()=>{
+      alert("Pagination (prototype) belum aktif 🙂\nKalau datanya banyak, nanti kita buat per halaman beneran.");
+    });
+
+    renderTx();
+
+    /* =========================================================
+       MODAL PROOF
+    ========================================================= */
+    const overlay = document.getElementById("overlay");
+    const proofImg = document.getElementById("proofImg");
+
+    function openProof(src){
+      proofImg.src = src || proofImg.src;
+      overlay.classList.add("show");
+    }
+    function closeProof(){
+      overlay.classList.remove("show");
+    }
+    document.getElementById("closeModal").addEventListener("click", closeProof);
+    overlay.addEventListener("click", (e)=>{
+      if(e.target === overlay) closeProof();
+    });
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape") closeProof();
+    });
+
+    /* =========================================================
+       JADWAL DATA & RENDER
+    ========================================================= */
+    const schedState = { year: 2026, month: 0 }; // Januari 2026
+
+    // dummy: event selalu tanggal 20, jam sama, lokasi sama
+    const eventInfo = {
+      day: 20,
+      time: "08.00–11.30",
+      name: "Bank Sampah Rosella",
+      addr: "Perumahan Citra Prima Serpong 2 Blok HH 3, RT 003/RW 006, Kelurahan Muncul, Kecamatan Setu, Kota Tangerang Selatan, Provinsi Banten"
+    };
+
+    function daysBetween(d1, d2){
+      // d2 - d1 in days (rounded)
+      const ms = 24*60*60*1000;
+      const a = new Date(d1.getFullYear(), d1.getMonth(), d1.getDate());
+      const b = new Date(d2.getFullYear(), d2.getMonth(), d2.getDate());
+      return Math.round((b - a)/ms);
+    }
+
+    function renderSched(){
+      document.getElementById("schedMonthLabel").textContent = MONTHS[schedState.month] + " " + schedState.year;
+      document.getElementById("schedYearText").textContent = schedState.year;
+
+      buildMonthGrid(
+        document.getElementById("schedMonthGrid"),
+        schedState.month,
+        (mIdx)=>{
+          schedState.month = mIdx;
+          document.getElementById("schedPicker").classList.remove("show");
+          renderSched();
+        }
+      );
+
+      // set event fields
+      document.getElementById("schedDay").textContent = eventInfo.day;
+      document.getElementById("schedMonthTxt").textContent = MONTHS[schedState.month];
+      document.getElementById("schedYearTxt").textContent = schedState.year;
+      document.getElementById("schedTime").textContent = eventInfo.time;
+      document.getElementById("locName").textContent = eventInfo.name;
+      document.getElementById("locAddr").textContent = eventInfo.addr;
+
+      // countdown label (future vs past)
+      const today = new Date();
+      const eventDate = new Date(schedState.year, schedState.month, eventInfo.day);
+      const diff = daysBetween(today, eventDate);
+
+      const num = document.getElementById("countNum");
+      const txt = document.getElementById("countText");
+
+      if(diff > 0){
+        num.textContent = diff;
+        txt.textContent = "Hari lagi!";
+      }else if(diff < 0){
+        num.textContent = Math.abs(diff);
+        txt.textContent = "Hari yang lalu";
+      }else{
+        num.textContent = "0";
+        txt.textContent = "Hari ini!";
+      }
+    }
+
+    wirePicker({
+      btn: document.getElementById("schedMonthBtn"),
+      picker: document.getElementById("schedPicker"),
+      yearText: document.getElementById("schedYearText"),
+      yearPrev: document.getElementById("schedYearPrev"),
+      yearNext: document.getElementById("schedYearNext"),
+      grid: document.getElementById("schedMonthGrid"),
+      getState: ()=>({ year: schedState.year, month: schedState.month }),
+      setState: (p)=>{ if(typeof p.year==="number") schedState.year=p.year; if(typeof p.month==="number") schedState.month=p.month; },
+      onChange: renderSched
+    });
+
+    renderSched();
+
+    /* =========================================================
+       DEFAULT: open section from hash (optional)
+       #dashboard #transaksi #jadwal
+    ========================================================= */
+    (function initHash(){
+      const h = (location.hash || "").toLowerCase();
+      if(h === "#transaksi") setActiveSection("secTransaksi");
+      else if(h === "#jadwal") setActiveSection("secJadwal");
+      else setActiveSection("secDashboard");
+    })();
+  </script>
+</body>
+</html>
